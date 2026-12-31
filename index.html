@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Nitya’s Salon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nitya’s Salon"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script src="config.js"></script><script src="app.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&family=Great+Vibes&display=swap">
+<style>
+/* Type: 32 screen title, 22 section, 17 body, 14 detail. Space: multiples of 8. */
+:root{color-scheme:dark;--t1:32px;--t2:22px;--t3:17px;--t4:14px;
+--bg:#0b0a0a;--ink:#f6f1ea;--mut:#b3aaa0;--line:#ffffff24;
+--teal:linear-gradient(160deg,#ead9bd,#c8ab7c 60%,#b3925f);--link:#dfcaa6;--red:#ff8f80;
+--g1:#ffffff0f;--g2:#121010d6;--edge:#dfcaa633;--drop:#000000a6;
+--sel:#dfcaa624;--glowA:#a8835038;--glowB:#6b45353d;--glowC:#54483f40}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:400 var(--t3)/24px Jost,system-ui,sans-serif;letter-spacing:.01em;overflow:hidden;background:radial-gradient(90% 48% at 0 0,var(--glowA),transparent),radial-gradient(80% 48% at 100% 40%,var(--glowB),transparent),radial-gradient(96% 56% at 16% 100%,var(--glowC),transparent),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:48px;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,p{margin:0}b{font-weight:600}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{height:100%;position:relative;max-width:900px;margin:auto}
+main{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+main::before{content:"";display:block;height:var(--hh,176px)}main::after{content:"";display:block;height:176px}
+header,nav,#toast{background:var(--g2);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+header{position:absolute;inset:0 0 auto;z-index:5;padding:calc(16px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--edge)}
+header::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--teal)}
+#brand{display:flex;align-items:center;gap:16px;padding:8px 0}#brand img{width:48px;height:48px;border-radius:50%;border:1px solid var(--edge)}#gear{margin-left:auto;width:48px;color:var(--link);display:grid;place-items:center}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#name0{font-weight:600;background:var(--teal);-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1{font:600 var(--t1)/40px 'Bodoni Moda',Georgia,serif}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sub button{color:var(--link);font-weight:600;min-width:48px}
+#days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px 8px}
+#days button{flex:none;width:56px;height:64px;border-radius:16px;font-size:var(--t4);line-height:16px;color:var(--mut)}
+#days b{display:block;font-size:var(--t2);line-height:24px;color:var(--ink)}
+#days [aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 1px var(--link)}#days [aria-pressed=true],#days [aria-pressed=true] b{color:var(--link)}
+nav{background:#141110f5!important;position:absolute;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--edge);box-shadow:0 -8px 32px var(--drop)}
+nav button{letter-spacing:0;white-space:nowrap;font-size:var(--t4);line-height:16px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:4px;min-height:64px}
+nav svg{box-sizing:content-box;width:24px;height:24px;padding:4px 12px;border-radius:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--link);font-weight:500}nav [aria-current=page] svg{background:var(--sel)}
+.add svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.add{position:absolute;right:16px;bottom:104px;z-index:5;display:grid;place-items:center;background:var(--teal);color:#1b150d;border-radius:50%;width:56px;height:56px;box-shadow:0 0 24px var(--glowA),inset 0 1px #ffffff80}
+@media (prefers-reduced-transparency:reduce){header,nav,#toast,dialog,.heads{background:var(--bg)!important}}
+</style>
+<div id="app">
+<header><div id="brand"><img id="logo" alt="" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAGQAZADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiuV8W/E/wz4JUjVtWhhnA4toz5kx/wCALk/nis6lWFKPPUkkvMuMJTfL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ea2hkOYS/wCXdvmv8zN5jhl9r8GfO0ktVHk3MFHLHoo6n8K+tdN/Z98GWBBlsZr9h3u7hiPyXA/Sux0bwhonh4AabpNnZEfxQwKrfnjNenS4ZxEv4s0vS7/y/M5Z5tSXwRb/AAPjrQ/hd4t8TlTYaHdGJuk1wvkx/m+M/hmvTPDP7Kd1OUl8QawkC9Tbaeu5voZGGB+Cmvo+lr38Pw7hKWtS8356L7l/medVzSvPSOhyPhD4UeF/BG19M0uIXQ/5e5/3sx/4E3T8MV1tLRX0lOlTox5KcUl5HlTnKb5pO7CiiitSAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//Z"><p id="name0">Nitya’s Hair &amp; Beauty Salon</p><button id="gear" data-a="tab" data-v="setup" aria-label="Set up"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div><h1 id="title">Today</h1><div id="top"></div></header>
+<main id="main"><p style="padding:32px 16px">Opening the salon book…</p></main>
+<nav aria-label="Main">
+<button data-a="tab" data-v="day"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Bookings</button>
+<button data-a="tab" data-v="bill"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button>
+<button data-a="tab" data-v="clients"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Clients</button>
+<button data-a="tab" data-v="money"><svg viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c8 0 8 8 0 8l8 7"/></svg>Earnings</button>
+<button data-a="tab" data-v="staff"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/></svg>Staff</button>
+<button data-a="tab" data-v="videos"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 11 6-4v10l-6-4"/></svg>Videos</button>
+</nav>
+<button class="add" id="fab" data-a="new" aria-label="New booking"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<input type="file" id="files" accept="image/*,video/*" multiple hidden aria-label="Photos and videos"><input type="file" id="pic" accept="image/*" hidden aria-label="Photo">
+<style>
+.board{display:grid;position:relative;min-width:100%}
+.heads{position:sticky;top:var(--hh,176px);z-index:3;background:var(--g2);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.heads>*{padding:8px 0;text-align:center;font-weight:600}
+.heads small{display:block;font-weight:400;color:var(--mut);font-size:var(--t4);line-height:16px}
+.hrs{position:relative;font-size:var(--t4);line-height:16px;color:var(--mut)}
+.hrs span{position:absolute;right:8px;white-space:nowrap}
+.col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 96px)}
+.slot{position:absolute;inset-inline:0;height:48px;width:100%}
+.slot:active{background:var(--g1)}
+.bk{position:absolute;z-index:2;inset-inline:4px;border-radius:8px;background:linear-gradient(160deg,#4a3d2c,#2e261c);color:var(--ink);text-align:left;padding:0 8px;overflow:hidden;font-size:var(--t4);line-height:16px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;box-shadow:0 8px 16px var(--drop),inset 0 0 0 1px #dfcaa680}
+.bk.sm{white-space:nowrap}.bk b{display:block;flex:none;font-size:var(--t3);line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk.done{background:var(--g1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+.bk.noshow{background:none;color:var(--mut);box-shadow:none;outline:1px dashed var(--mut);outline-offset:-1px}
+.now{position:absolute;left:48px;right:0;height:2px;background:var(--red);z-index:1;pointer-events:none}
+.now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.pad{padding:16px}
+.note{background:var(--g1);padding:8px 16px}
+.card{background:var(--g1);border:1px solid var(--edge);border-radius:24px;padding:16px 16px 24px;margin-top:24px;box-shadow:0 8px 24px var(--drop)}
+.pad>.card:first-child{margin-top:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 0;border-top:1px solid var(--line);min-height:64px}
+.row small{display:block;color:var(--mut);font-size:var(--t4);line-height:20px;padding-top:4px}
+.row>:last-child:not(:first-child){flex:none;font-weight:600}
+#cl .row:first-child{border:0}.end b.tag2{color:var(--link);font-weight:600}
+nav button{position:relative}nav button.has::after{content:attr(data-n);position:absolute;top:4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#1b0d0a;font-size:12px;font-weight:600;text-align:center}
+.tl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 16px}.tl span{flex:none;border:1px solid var(--edge);background:var(--g1);border-radius:16px;padding:8px 12px;white-space:nowrap}.tl .nx{background:var(--teal);color:#1b150d;font-weight:600;border-color:transparent}.tl i{flex:none;font-style:normal;font-size:var(--t4);color:var(--mut);white-space:nowrap}
+details summary{min-height:48px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}a.go{line-height:24px}
+.pad h2{font-size:var(--t2);line-height:24px;min-height:48px;display:flex;justify-content:space-between;align-items:center}
+.hd .txt,h2 .txt{flex:none;white-space:nowrap}.txt{color:var(--link);font-weight:600;font-size:var(--t3)}
+.big{font-size:var(--t1);line-height:40px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:128px;border-bottom:1px solid var(--line)}
+.bars button{flex:1;min-height:0;height:100%;display:flex;align-items:flex-end}
+.bars i{display:block;width:100%;background:var(--teal);border-radius:4px 4px 0 0}
+.bars [aria-pressed=true] i{background:#fff}
+.axis{display:flex;justify-content:space-between;font-size:var(--t4);line-height:16px;color:var(--mut);padding-top:8px}
+dialog{border:1px solid var(--edge);border-bottom:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:92%;background:#151211eb;-webkit-backdrop-filter:blur(32px) saturate(1.6);backdrop-filter:blur(32px) saturate(1.6);color:var(--ink);border-radius:32px 32px 0 0;overflow:auto}
+dialog::backdrop{background:#000000b3}
+dialog form{padding:24px 16px 40px;display:grid;gap:24px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd h2{min-width:0;min-height:0;font-size:var(--t2);line-height:24px;font-weight:600}
+label,.lb{display:grid;gap:8px;font-size:var(--t4);line-height:16px;color:var(--mut)}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--mut);border-radius:16px;background:var(--g1);color:var(--ink);padding:8px 16px;font-size:var(--t3);line-height:24px}
+select option{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-size:var(--t3);color:var(--ink)}
+.chips button{border:1px solid var(--mut);border-radius:24px;padding:0 16px;background:var(--g1)}
+.chips [aria-pressed=true]{background:var(--sel);border-color:var(--link);color:var(--link);font-weight:600}
+.go,.alt{border-radius:16px;min-height:56px;padding:16px;line-height:24px;font-weight:600;text-align:center;text-decoration:none;display:block;width:100%}
+.go{background:var(--teal);color:#1b150d;box-shadow:0 8px 24px var(--glowA),inset 0 1px #ffffff80}.go:disabled{opacity:.55}
+.alt{min-height:48px;padding:8px 16px;background:var(--g1);color:var(--link);box-shadow:inset 0 0 0 1px var(--line)}.bad{color:var(--red)}
+.mut{color:var(--mut);font-size:var(--t4);line-height:20px;padding-top:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{text-align:left}.grid img,.grid video{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--line)}.grid small{display:block;font-size:var(--t4);line-height:16px;color:var(--mut);padding-top:8px}.th{width:48px;height:64px;border-radius:8px;overflow:hidden;background:var(--line)}.row>.th{flex:none}.th img,.th video{width:100%;height:100%;object-fit:cover}.row>.grow{flex:1}.full{display:block;width:100%;max-height:56vh;object-fit:contain;border-radius:16px;background:#000}.face{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#ffffff1a;border:1px solid var(--edge);font-weight:600;color:var(--link)}.face img{width:100%;height:100%;object-fit:cover}.face.lg{width:88px;height:88px;font-size:var(--t2)}
+.hero{display:flex;gap:16px;align-items:center}.hero h2{min-height:0}.hero small{font-size:var(--t4);line-height:16px;color:var(--mut)}.hero .alt{width:auto}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--g1);border:1px solid var(--edge);border-radius:24px;margin-bottom:16px}.seg button{border-radius:24px;font-weight:600}.seg [aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 1px var(--link);color:var(--link)}
+.roll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.roll button{flex:none}
+.emps .emp{display:flex;align-items:center;gap:16px;width:100%;text-align:left}.emp b{display:block;font-size:var(--t3)}.emp .end b{font-size:var(--t2)}.emp small,.end small,.rank small{display:block;font-size:var(--t4);line-height:16px;color:var(--mut);font-weight:400}.emp .tag{color:var(--link)}.grow{flex:1}.end{text-align:right}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;border-top:1px solid var(--line);padding-top:16px}.kpi b{display:block;font-size:var(--t2);line-height:24px}.kpi small{font-size:var(--t4);line-height:16px;color:var(--mut)}
+.day{font-weight:600;color:var(--link);padding:16px 0 8px}.rank{gap:8px}.rank .face{width:40px;height:40px;font-size:var(--t4)}.rank .pos{width:16px;font-weight:600;color:var(--link)}.row.rank>.grow{flex:1;font-weight:400}.lab{display:flex;justify-content:space-between;gap:8px;padding-bottom:8px}.stars button{font-size:var(--t2);width:48px;color:var(--mut)}.stars [aria-pressed=true]{color:var(--link)}
+.row small+small{padding-top:0}.row.rank{padding:16px 0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:16px 0}.bl{border-bottom:1px solid var(--line)}.amt{position:relative}.amt i{position:absolute;left:16px;top:12px;font-style:normal;color:var(--mut)}.amt input{padding-left:32px}.line .txt{text-align:right}.rcimg{display:block;width:100%;border-radius:16px;-webkit-touch-callout:default}
+.meter{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.meter i,.meter>i{display:block;height:100%;border-radius:8px;background:var(--teal)}i.meter{display:block}a.txt{text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.err{color:var(--red);font-weight:600}.err:empty{display:none}
+.tot{display:flex;justify-content:space-between;font-size:var(--t2);line-height:24px;font-weight:600}
+#toast{background:#211d1af5;position:fixed;left:16px;right:88px;bottom:104px;max-width:560px;margin:auto;border:1px solid var(--edge);border-radius:24px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;min-height:48px;z-index:9;font-weight:600;box-shadow:0 8px 32px var(--drop)}
+#toast button{color:var(--link);padding:0 8px}
+</style>
+<style>#gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;overflow:auto;padding:24px}#gate form{width:100%;max-width:360px;display:grid;gap:24px;text-align:center}#gate img{width:112px;height:112px;border-radius:50%;margin:auto}#gate h1{font:600 var(--t1)/40px 'Bodoni Moda',Georgia,serif}#gate label{text-align:left}#gate input{text-align:center;letter-spacing:.4em;font-size:var(--t2)}</style>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),dlg=$('dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const dt=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
+const add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date()),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const tm=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+p2(m%60)+(h%24<12?' AM':' PM')};
+const long=s=>dt(s).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+const num=x=>Number.isFinite(+x)?+x:0,rs=n=>'₹'+num(n).toLocaleString('en-IN');
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const PX=1.6; // pixels per minute
+let db=null,cfg={name:"Nitya’s Hair & Beauty Salon",open:600,close:1320},services=[],staff=[],crew=[],clients=[],days={},month='',unsub=null;
+let S={tab:'day',day:today(),sheet:null,q:'',st:{v:'list',r:'today',m:'rev',emp:null,rep:'',a:'',b:''}},loaded=false,stale=false,first=true,busy=false;
+
+const list=d=>Object.entries(days[d]?.b||{}).filter(([,b])=>b).map(([id,b])=>({...b,id,date:d})).sort((a,b)=>a.start-b.start);
+const live=b=>b.status!=='cancelled';
+const names=b=>(b.items||[]).map(i=>i.name).join(', ');
+const sub=b=>(b.items||[]).reduce((t,i)=>t+num(i.price),0);
+const paid=b=>b.status==='done'?num(b.total):0;
+
+/* saving: one document per day, bookings merged in by id so two phones don't overwrite each other */
+async function put(date,id,b){
+  if(date.slice(0,7)!==month)delete hist[date.slice(0,7)];later();
+  const r=db.doc('days/'+date);
+  try{await r.update({b:{[id]:b}})}
+  catch(e){if(e.code!=='invalid_argument')throw e;await r.set({date,b:{[id]:b}})}
+}
+const strip=({id,date,...b})=>b;
+const why=e=>({quota_exceeded:'The salon book is full. Nothing was saved.',invalid_argument:'This record is no longer there. Close it and open it again.'})[e.code]||'Not saved. Check your internet and try again.';
+
+/* views */
+function top_(){
+  $('name0').textContent=cfg.name;if(okId(cfg.logo))$('logo').src='/_blob/'+cfg.logo;$('fab').hidden=S.tab!=='day';$('title').textContent=S.tab==='day'?(S.day===today()?'Today':dt(S.day).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long'})):{clients:'Clients',money:'Earnings',setup:'Set up',videos:'Videos',staff:'Staff Performance',bill:'Billing'}[S.tab];document.title=cfg.name;
+  const t=$('top');
+  if(S.tab==='day'){
+    const s=add(S.day,-3);
+    const bs=list(S.day).filter(b=>b.status==='booked'),nx=S.day===today()&&bs.find(b=>b.start>=nowM());
+    t.innerHTML=`<div class="sub"><span>${nx?'Next: '+esc(nx.name)+' at '+tm(nx.start):bs.length?bs.length+' booking'+(bs.length>1?'s':'')+' to bill':S.day===today()?esc(long(S.day)):'No open bookings'}</span>${S.day!==today()?'<button data-a="today">Go to today</button>':''}</div><div id="days">${Array.from({length:14},(_,i)=>{const d=add(s,i),x=dt(d);return`<button data-a="day" data-v="${d}" aria-pressed="${d===S.day}">${x.toLocaleDateString('en-IN',{weekday:'short'})}<b>${x.getDate()}</b></button>`}).join('')}</div>`;
+  }else if(S.tab==='money'||S.tab==='bill')t.innerHTML=`<div class="sub"><button data-a="month" data-v="-1" aria-label="Previous month">‹ Prev</button><b>${dt(S.day).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</b><button data-a="month" data-v="1" aria-label="Next month">Next ›</button></div>`;
+  else t.innerHTML=`<p>${S.tab==='clients'?clients.length+' saved'+(myDrive()?.sheet?', linked to your Google Sheet':''):S.tab==='videos'?(n=>n?n+(n>1?' files':' file')+' added today':'Nothing added today')(clips.filter(c=>c.date===today()).length):S.tab==='staff'?(own?staff.length+' employees':'Your customers and earnings'):'Services, staff and timings'}</p>`;
+  document.querySelectorAll('nav [data-v]').forEach(b=>b.dataset.v===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+const warn=()=>stale?'<p class="note" role="alert">Can’t reach the saved book right now. What you see may be out of date.</p>':'';
+function draw(){
+  top_();
+  if(!loaded){main.innerHTML=warn()||'<p class="pad">Opening the salon book…</p>';return}
+  ({day:vDay,clients:vClients,money:vMoney,setup:vSetup,videos:vVideos,staff:vStaff,bill:vBill})[S.tab]();
+}
+function vDay(){
+  const bs=list(S.day).filter(b=>live(b)&&!b.direct),cols=[...staff];
+  for(const b of bs)if(!cols.some(c=>c.id===b.staffId))cols.push({id:b.staffId,name:b.staffName||'Former staff'});
+  if(!cols.length){main.innerHTML=warn()+'<div class="pad"><p>Add your staff first. Each person gets a column here.</p><br><button class="go" data-a="tab" data-v="setup">Add staff</button></div>';return}
+  const o=Math.min(cfg.open,...bs.map(b=>b.start)),c=Math.max(cfg.close,...bs.map(b=>b.start+b.mins)),H=(c-o)*PX,g=`grid-template-columns:48px repeat(${cols.length},minmax(98px,1fr))`,y=main.scrollTop,x=main.scrollLeft;
+  const hrs=[];for(let m=o;m<c;m+=60)hrs.push(`<span style="top:${(m-o)*PX}px">${Math.floor(m/60)%12||12} ${m<720?'am':'pm'}</span>`);
+  main.innerHTML=warn()+`<div class="board heads" style="${g}"><span></span>${cols.map(s=>{const n=bs.filter(b=>b.staffId===s.id&&b.status!=='noshow').length;return`<div>${esc(s.name)}<small>${n?n+(n>1?' bookings':' booking'):'Free'}</small></div>`}).join('')}</div><div class="board" style="${g};height:${H+12}px"><div class="hrs">${hrs.join('')}</div>${cols.map(s=>{
+    let h='';for(let m=o;m<c;m+=30)h+=`<button class="slot" style="top:${(m-o)*PX}px" data-a="new" data-s="${esc(s.id)}" data-m="${m}" aria-label="Book ${esc(s.name)} at ${tm(m)}"></button>`;
+    return`<div class="col">${h}${bs.filter(b=>b.staffId===s.id).map(b=>`<button class="bk ${b.mins<45?'sm ':''}${b.status==='done'?'done':b.status==='noshow'?'noshow':''}" style="top:${(b.start-o)*PX+1}px;height:${Math.max(b.mins*PX-2,22)}px" data-a="open" data-v="${esc(b.id)}"><b>${esc(b.name)}</b>${b.status==='done'?'Paid '+rs(b.total):b.status==='noshow'?'No-show':esc(names(b))}</button>`).join('')}</div>`}).join('')}${S.day===today()&&nowM()>=o&&nowM()<=c?`<div class="now" style="top:${(nowM()-o)*PX}px"></div>`:''}</div>`;
+  if(first){first=false;main.scrollTop=S.day===today()?Math.max(0,(nowM()-o)*PX-140):0}else{main.scrollTop=y;main.scrollLeft=x}
+}
+function vClients(){
+  if(!$('q'))main.innerHTML=`<div class="pad"><label>Search by name or number<input id="q" type="search" autocomplete="off" value="${esc(S.q)}"></label><button class="go" style="margin-top:16px" data-a="newClient">Add client</button><div id="cn"></div><div id="fw"></div><div id="cl" class="card"></div></div>`;
+  const q=S.q.trim().toLowerCase(),r=clients.filter(c=>!q||(c.name+' '+c.phone).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  $('cn').innerHTML=/^Fix|changed|not|Check/.test(sheetNote)?`<p class="note" style="margin-top:16px;border-radius:16px">${esc(sheetNote)}</p>`:'';
+  $('fw').innerHTML=followCards();
+  $('cl').innerHTML=(r.length?'<h2>All clients</h2>':'')+r.slice(0,200).map(c=>{const v=Object.values(c.v||{}).filter(Boolean);return`<button class="row" data-a="client" data-v="${esc(c.id)}"><span>${esc(c.name)}<small>${esc(c.phone||'No mobile number')}</small></span><span style="text-align:right">${rs(v.reduce((t,x)=>t+num(x.t),0))}<small style="font-weight:400">${v.length} visit${v.length===1?'':'s'}</small></span></button>`}).join('')||`<p style="padding:24px 0">${clients.length?'No client matches that search.':'No clients yet. Add one here, in your Google Sheet, or by making a booking with a mobile number.'}</p>`;
+}
+const tally=(bs,k)=>{const t={};bs.forEach(b=>k(b).forEach(([n,a])=>t[n]=(t[n]||0)+a));return Object.entries(t).sort((a,b)=>b[1]-a[1])};
+function vMoney(){
+  const m=S.day.slice(0,7),n=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),D=Array.from({length:n},(_,i)=>m+'-'+p2(i+1));
+  const per=D.map(d=>list(d).reduce((t,b)=>t+paid(b),0)),mx=Math.max(...per,1),all=D.flatMap(list).filter(b=>b.status==='done'),dd=list(S.day).filter(b=>b.status==='done'),sum=a=>a.reduce((t,b)=>t+paid(b),0);
+  const sec=(h,r)=>`<section class="card"><h2>${h}</h2>${r.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><span>${rs(v)}</span></div>`).join('')}</section>`;
+  main.innerHTML=warn()+`<div class="pad"><section class="card"><p>${esc(S.day===today()?'Today':long(S.day))}</p><p class="big">${rs(sum(dd))}</p><p>${dd.length} bill${dd.length===1?'':'s'}</p>${tally(dd,b=>[[b.method,paid(b)]]).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><span>${rs(v)}</span></div>`).join('')}</section>
+  <section class="card"><h2>This month <span>${rs(sum(all))}</span></h2><div class="bars">${D.map((d,i)=>`<button data-a="pick" data-v="${d}" aria-pressed="${d===S.day}" aria-label="${esc(long(d))}, ${rs(per[i])}"><i style="height:${per[i]?Math.max(per[i]/mx*100,3):1}%"></i></button>`).join('')}</div><div class="axis"><span>1</span><span>Tap a bar to see that day</span><span>${n}</span></div></section>
+  ${all.length?sec('By staff',tally(all.flatMap(b=>recsOf(b.date,{b:{[b.id]:b}})),r=>[[r.sn,r.a]]))+sec('By payment',tally(all,b=>[[b.method,paid(b)]]))+sec('By service, before discount',tally(all,b=>b.items.map(i=>[i.name,num(i.price)]))):'<p style="padding:24px 0">No bills this month yet. Open a booking and tap Make bill.</p>'}</div>`;
+}
+function vSetup(){
+  main.innerHTML=warn()+`<div class="pad"><section class="card"><h2>Salon<button class="txt" data-a="cfg">Edit</button></h2><div class="row"><span>${esc(cfg.name)}<small>Open every day</small></span><span>${tm(cfg.open)} to ${tm(cfg.close)}</span></div></section>
+  <section class="card"><h2>Google Sheet${helper?'':`<button class="txt" data-a="${myDrive()?.sheet?'sheetNow':'drive'}">${myDrive()?.sheet?'Update now':'Connect'}</button>`}</h2>${myDrive()?.sheet?`<div class="row"><span>${SHEET}<small>${esc(sheetNote||'Linked both ways while the app is open')}</small></span>${okSheet(myDrive().sheetUrl)?`<a class="txt" target="_blank" rel="noopener" href="${esc(myDrive().sheetUrl)}">Open</a>`:''}</div>`:helper?'<p>The sheet and the receipts folder are updated when the salon owner opens the app.</p>':'<p>Connect Google Drive to keep a sheet of all your bookings, clients and earnings.</p>'}</section>
+  <section class="card"><h2>PIN<button class="txt" data-a="pin">Change</button></h2><div class="row"><span>Anyone with the PIN can open this app<small>Changing it signs out every other phone</small></span></div><button class="row" data-a="signOut"><span>Sign out on this phone</span><span class="txt">Sign out</span></button></section>
+  <section class="card"><h2>Staff<button class="txt" data-a="ed" data-k="staff">Add staff</button></h2>${staff.map(s=>`<button class="row" data-a="ed" data-k="staff" data-v="${esc(s.id)}"><span>${esc(s.name)}</span><span class="txt">Edit</span></button>`).join('')}</section>
+  <section class="card"><h2>Services<button class="txt" data-a="ed" data-k="services">Add service</button></h2>${services.map(s=>`<button class="row" data-a="ed" data-k="services" data-v="${esc(s.id)}"><span>${esc(s.name)}<small>${num(s.mins)} min</small></span><span>${rs(s.price)}</span></button>`).join('')}</section></div>`;
+}
+
+/* sheets */
+const hd=t=>`<div class="hd"><h2>${esc(t)}</h2><button type="button" class="txt" data-a="close">Close</button></div>`;
+const er=()=>`<p class="err" role="alert" id="err">${esc(S.sheet.err||'')}</p>`;
+const wa=(ph,t)=>`https://wa.me/91${encodeURIComponent(ph)}?text=${encodeURIComponent(t)}`;
+const clash=(f,m,len)=>list(f.date).some(b=>b.id!==f.id&&!b.direct&&b.staffId===f.staffId&&(b.status==='booked'||b.status==='done')&&m<b.start+b.mins&&b.start<m+len);
+const picked=f=>[...(f.old||[]).filter(i=>f.svc.includes(i.id)),...services.filter(s=>f.svc.includes(s.id)&&!(f.old||[]).some(o=>o.id===s.id)).map(({id,name,price,mins})=>({id,name,price:num(price),mins:num(mins)}))];
+const len=f=>Math.max(15,picked(f).reduce((t,i)=>t+num(i.mins),0));
+const inMonth=d=>d.slice(0,7)===month;
+function sheet(){
+  const f=S.sheet;if(!f){if(dlg.open)dlg.close();return}
+  const y=dlg.open?dlg.scrollTop:0,fid=document.activeElement?.id;let h='';
+  if(f.k==='book'){
+    const L=len(f),opts=[];for(let m=cfg.open;m<cfg.close;m+=15){const no=m+L>cfg.close?'past closing':clash(f,m,L)?'busy':'';opts.push(`<option value="${m}" ${m===f.start?'selected':''} ${no?'disabled':''}>${tm(m)}${no?' ('+no+')':''}</option>`)}
+    const all=[...services,...(f.old||[]).filter(o=>!services.some(s=>s.id===o.id))];
+    h=hd(f.id?'Change booking':'New booking')+`<label>Mobile number<input id="phone" inputmode="tel" autocomplete="off" placeholder="10 digits, optional" value="${esc(f.phone)}"></label><label>Client name<input id="name" autocomplete="off" value="${esc(f.name)}"></label>
+    <div class="lb">Services<div class="chips">${all.map(s=>`<button type="button" data-a="svc" data-v="${esc(s.id)}" aria-pressed="${f.svc.includes(s.id)}">${esc(s.name)} ${rs(s.price)}</button>`).join('')}</div></div>
+    <div class="lb">Staff<div class="chips">${staff.map(s=>`<button type="button" data-a="stf" data-v="${esc(s.id)}" aria-pressed="${f.staffId===s.id}">${esc(s.name)}</button>`).join('')}</div></div>
+    <div class="two"><label>Date<input id="date" type="date" value="${esc(f.date)}"></label><label>Time<select id="start"><option value="">Choose</option>${opts.join('')}</select></label></div>
+    <label>Note<input id="note" autocomplete="off" value="${esc(f.note)}"></label><p class="tot"><span>${f.svc.length?L+' min':'Total'}</span><span>${rs(sub({items:picked(f)}))}</span></p>${er()}<button class="go">${f.id?'Save changes':'Save booking'}</button>`;
+  }else if(f.k==='open'){
+    const b=list(f.date).find(b=>b.id===f.id);if(!b){S.sheet=null;return sheet()}
+    const w=`Hello ${b.name}, this is a reminder of your appointment at ${cfg.name} on ${long(b.date)} at ${tm(b.start)}.\nService: ${names(b)}\nStaff: ${b.staffName}`;
+    const bill=`Hello ${b.name}, thank you for visiting ${cfg.name}.\n${long(b.date)}\n${(b.items||[]).map(i=>i.name+' '+rs(i.price)).join('\n')}${num(b.discount)?'\nDiscount '+rs(b.discount):''}\nTotal paid: ${rs(b.total)} (${b.method})${cfg.tel?'\nTo book again: '+cfg.tel:''}`;
+    h=hd(b.name)+`<p>${esc(long(b.date))}, ${tm(b.start)} to ${tm(b.start+b.mins)}<br>With ${esc(b.staffName)}${b.phone?'<br>Mobile '+esc(b.phone):''}${b.note?'<br>Note: '+esc(b.note):''}</p><div>${(b.items||[]).map(i=>`<div class="row"><span>${esc(i.name)}${b.status==='done'&&i.sn?`<small>By ${esc(i.sn)}</small>`:''}</span><span>${rs(i.price)}</span></div>`).join('')}${b.status==='done'&&num(b.discount)?`<div class="row"><span>Discount</span><span>${rs(-b.discount)}</span></div>`:''}</div><p class="tot"><span>${b.status==='done'?'Paid by '+esc(b.method):b.status==='noshow'?'No-show':'To pay'}</span><span>${rs(b.status==='done'?b.total:sub(b))}</span></p>${er()}`;
+    if(b.status==='booked')h+=`<button type="button" class="go" data-a="bill">Make bill</button>${b.phone?`<a class="alt" target="_blank" rel="noopener" href="${esc(wa(b.phone,w))}">Send reminder on WhatsApp</a>`:''}<button type="button" class="alt" data-a="edit">Change booking</button><div class="two"><button type="button" class="alt bad" data-a="st" data-v="noshow">Mark no-show</button><button type="button" class="alt bad" data-a="st" data-v="cancelled">Cancel booking</button></div>`;
+    else if(b.status==='done')h+='<button type="button" class="go" data-a="rcpt">Receipt to share</button>'+(b.phone?`<a class="alt" target="_blank" rel="noopener" href="${esc(wa(b.phone,bill))}">Send bill as a text message</a>`:'')+'<button type="button" class="alt" data-a="bill">Correct this bill</button>';
+    else h+='<button type="button" class="alt" data-a="st" data-v="booked">Restore booking</button>';
+  }else if(f.k==='bill'){
+    const b=list(f.date).find(b=>b.id===f.id);if(!b){S.sheet=null;return sheet()}
+    h=hd('Bill for '+b.name)+`<div>${b.items.map((i,n)=>`<div class="row"><span class="grow">${esc(i.name)}<small>${rs(i.price)}</small></span><span style="width:152px"><select id="who${n}" aria-label="Who did ${esc(i.name)}">${[...crew.filter(s=>s.status!=='Left'||s.id===f['who'+n]),...(who(f['who'+n])?[]:[{id:f['who'+n],name:i.sn||b.staffName}])].map(s=>`<option value="${esc(s.id)}" ${s.id===f['who'+n]?'selected':''}>${esc(s.name)}</option>`).join('')}</select></span></div>`).join('')}</div><label>Discount in ₹<input id="discount" inputmode="numeric" autocomplete="off" value="${esc(f.discount)}"></label><div class="lb">Paid by<div class="chips">${['Cash','UPI','Card'].map(m=>`<button type="button" data-a="meth" data-v="${m}" aria-pressed="${f.method===m}">${m}</button>`).join('')}</div></div><div class="two"><label>Finished at<input id="done" type="time" value="${esc(f.done)}"></label><div class="lb">Customer rating<div class="stars" style="display:flex;margin:0 -8px">${[1,2,3,4,5].map(n=>`<button type="button" style="flex:1;width:auto" data-a="rate" data-v="${n}" aria-pressed="${n<=f.rating}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div></div></div><p class="tot"><span>To collect</span><span id="due">${rs(Math.max(0,sub(b)-num(f.discount)))}</span></p>${er()}<button class="go">Mark as paid</button>`;
+  }else if(f.k==='client'){
+    const c=clients.find(c=>c.id===f.id),v=Object.values(c?.v||{}).filter(Boolean).sort((a,b)=>a.d<b.d?1:-1);
+    h=hd(f.id?f.name||'Client':'New client')+`<div class="two"><label>Name<input id="name" autocomplete="off" value="${esc(f.name)}"></label><label>Mobile<input id="phone" inputmode="tel" autocomplete="off" value="${esc(f.phone)}"></label></div><label>Note<textarea id="note" rows="2" placeholder="Likes, allergies, preferred staff">${esc(f.note)}</textarea></label>${er()}<button class="go">Save client</button>${f.id?`<button type="button" class="alt" data-a="again">Book ${esc(f.name)}</button>`:''}${c?clientPattern(c):''}<div ${f.id?'':'hidden'}><div class="tot"><span>${v.length} visit${v.length===1?'':'s'}</span><span>${rs(v.reduce((t,x)=>t+num(x.t),0))}</span></div>${v.map(x=>`<div class="row"><span>${esc(x.s)}<small>${esc(long(x.d))}, ${esc(x.w)}</small></span><span>${rs(x.t)}</span></div>`).join('')}</div>`;
+  }else if(f.k==='cfg'){
+    const o=(v)=>Array.from({length:49},(_,i)=>i*30).map(m=>`<option value="${m}" ${m===+v?'selected':''}>${m===1440?'Midnight':tm(m)}</option>`).join('');
+    h=hd('Salon')+`<div class="hero"><img class="face lg" alt="" src="${okId(f.logo)?'/_blob/'+f.logo:$('logo').src}"><button type="button" class="alt" data-a="photo">Change logo</button></div><label>Salon name<input id="name" autocomplete="off" value="${esc(f.name)}"></label><label>Salon phone, shown on bills<input id="tel" inputmode="tel" autocomplete="off" value="${esc(f.tel||'')}"></label><div class="two"><label>Opens<select id="open">${o(f.open)}</select></label><label>Closes<select id="close">${o(f.close)}</select></label></div>${er()}<button class="go">Save salon</button>`;
+  }else if(f.k==='item'){
+    const st=f.col==='staff';
+    h=hd((f.id?'Edit ':'Add ')+(st?'staff':'service'))+`<label>Name<input id="name" autocomplete="off" value="${esc(f.name)}"></label>${st?'':`<div class="two"><label>Price in ₹<input id="price" inputmode="numeric" autocomplete="off" value="${esc(f.price)}"></label><label>Minutes<input id="mins" inputmode="numeric" autocomplete="off" value="${esc(f.mins)}"></label></div>`}${er()}<button class="go">Save ${st?'staff':'service'}</button>${f.id?`<button type="button" class="alt bad" data-a="rm">Remove ${st?'staff':'service'}</button>`:''}`;
+  }
+  if(f.k==='emp')h=empForm(f);if(f.k==='nb')h=billForm(f);if(f.k==='rcpt'){h=rcSheet(f);if(!h){S.sheet=null;return sheet()}}
+  if(f.k==='pin')h=hd('Change PIN')+['old:Old PIN','p1:New 6 digit PIN','p2:New PIN again'].map(x=>x.split(':')).map(([i,t])=>`<label>${t}<input id="${i}" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(f[i]||'')}"></label>`).join('')+er()+'<button class="go">Change PIN</button>';
+  if(f.k==='fol'){h=folSheet(f);if(!h){S.sheet=null;return sheet()}}
+  if(/^(drive|clear|clip|reel)$/.test(f.k)){h=mediaSheet(f);if(!h){S.sheet=null;return sheet()}}
+  dlg.innerHTML=`<form novalidate>${h}</form>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=y;if(fid&&$(fid)&&dlg.contains($(fid)))$(fid).focus();
+}
+const show=s=>{S.sheet=s;sheet()};
+let tt;function toast(t,undo){const e=$('toast');e.innerHTML=`<span>${esc(t)}</span>${undo?'<button>Undo</button>':''}`;e.hidden=false;if(undo)e.querySelector('button').onclick=()=>{e.hidden=true;run(undo)};clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+async function run(fn){
+  if(busy)return toast('One moment, still working on the last step.');if(!db)return fail('The app is still opening. Try again in a moment.');
+  busy=true;dlg.querySelectorAll('.go').forEach(b=>b.disabled=true);
+  try{await fn()}catch(e){fail(why(e))}finally{busy=false;dlg.querySelectorAll('.go').forEach(b=>b.disabled=false)}
+}
+function fail(t){if(S.sheet&&$('err')){S.sheet.err=t;$('err').textContent=t;$('err').scrollIntoView({block:'nearest'})}else toast(t)}
+const phone=s=>{let d=String(s).replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d[0]==='0')d=d.slice(1);return d};
+const okPh=p=>/^[6-9]\d{9}$/.test(p);
+
+function book(o={}){
+  if(!staff.length||!services.length){S.tab='setup';draw();return toast('Add staff and services first.')}
+  const past=S.day<today(),d=o.date||(past&&S.tab!=='day'?today():S.day);
+  const f={k:'book',id:null,phone:'',name:'',note:'',svc:[],staffId:staff[0].id,date:d,start:null,...o};
+  if(f.start==null&&d===today()){const n=Math.ceil(nowM()/15)*15;for(let m=Math.max(n,cfg.open);m+30<=cfg.close;m+=15){const s=staff.find(s=>!clash({...f,staffId:s.id},m,30));if(s){f.start=m;f.staffId=s.id;break}}}
+  show(f);
+}
+const save={
+  async book(f){
+    const ph=phone(f.phone),nm=f.name.trim(),items=picked(f),L=len(f);
+    if(ph&&!okPh(ph))return fail('Enter a 10 digit mobile number, or leave it empty.');
+    if(!nm)return fail('Enter the client’s name.');
+    if(!items.length)return fail('Choose at least one service.');
+    if(!f.date)return fail('Choose a date.');
+    if(f.start==null)return fail('Choose a time.');
+    if(!inMonth(f.date)){const s=await db.doc('days/'+f.date).get();if(s.exists)days[f.date]=s.data()}
+    if(f.start+L>cfg.close)return fail(`This takes ${L} minutes and runs past closing. Choose an earlier time.`);
+    const st=staff.find(s=>s.id===f.staffId);if(!st)return fail('Choose a staff member.');
+    if(clash(f,f.start,L))return fail(`${st.name} is busy at that time. Choose another time or staff member.`);
+    let c=cOf('',ph,nm);
+    if(ph&&!c){c={id:uid()};await db.doc('clients/'+c.id).set({name:nm,phone:ph,note:'',v:{}})}
+    const id=f.id||uid(),b={name:nm,phone:ph,note:f.note.trim(),clientId:c?c.id:null,staffId:st.id,staffName:st.name,items,start:f.start,mins:L,status:'booked'};
+    await put(f.date,id,b);
+    if(f.id&&f.from!==f.date)await put(f.from,f.id,null);
+    S.sheet=null;S.tab='day';go(f.date);sheet();toast(f.id?'Booking changed':'Booking saved');
+  },
+  async bill(f){
+    const b=list(f.date).find(b=>b.id===f.id),disc=f.discount===''?0:Number(f.discount);
+    if(!Number.isFinite(disc)||disc<0||disc>sub(b))return fail('Discount must be between ₹0 and '+rs(sub(b))+'.');
+    if(!f.method)return fail('Choose how the client paid.');
+    const tp=f.done.split(':'),fin=f.done?+tp[0]*60+ +tp[1]:b.start+b.mins;if(fin<=b.start)return fail('Finished at must be later than '+tm(b.start)+'.');
+    const n=finish(b,{discount:disc,method:f.method,done:fin,rating:f.rating,sids:b.items.map((_,k)=>f['who'+k])});if(!n.no)n.no=nextNo(f.date);await put(f.date,b.id,strip(n));
+    if(b.clientId&&clients.some(c=>c.id===b.clientId))await db.doc('clients/'+b.clientId).update({v:{[b.id]:visit(n,b.date)}});
+    show({k:'rcpt',id:f.id,date:f.date});toast('Bill saved');
+  },
+  async client(f){
+    const ph=phone(f.phone);if(!f.name.trim())return fail('Enter the client’s name.');if(ph&&!okPh(ph))return fail('Enter a 10 digit mobile number, or leave it empty.');
+    if(ph&&clients.some(c=>c.phone===ph&&c.id!==f.id))return fail('Another client already has this number.');
+    const o={name:f.name.trim(),phone:ph,note:f.note.trim()};if(f.id)await db.doc('clients/'+f.id).update(o);else await db.doc('clients/'+uid()).set({...o,v:{}});show(null);toast('Client saved');
+  },
+  async cfg(f){
+    if(!f.name.trim())return fail('Enter the salon name.');if(+f.close<=+f.open)return fail('Closing time must be after opening time.');
+    await db.doc('config/main').set({name:f.name.trim(),open:+f.open,close:+f.close,tel:String(f.tel||'').trim().slice(0,40),logo:okId(f.logo)});show(null);toast('Salon saved');
+  },
+  async item(f){
+    const nm=f.name.trim(),st=f.col==='staff',pr=Number(f.price),mi=Number(f.mins);if(!nm)return fail('Enter a name.');
+    if(!st&&(f.price===''||!(pr>=0)))return fail('Enter the price in rupees.');if(!st&&!(mi>=5&&mi<=600))return fail('Enter the time in minutes, from 5 to 600.');
+    const arr=st?staff:services,old=arr.find(x=>x.id===f.id),order=old?num(old.order):Math.max(0,...arr.map(x=>num(x.order)))+1;
+    await db.doc(f.col+'/'+(f.id||uid())).set(st?{name:nm,order}:{name:nm,price:pr,mins:Math.round(mi),order});show(null);toast('Saved');
+  }
+};
+const act={
+  tab(e){S.tab=e.dataset.v;S.st.emp=null;main.innerHTML='';main.scrollTop=0;first=S.tab==='day';draw()},
+  day(e){go(e.dataset.v)},today(){first=true;go(today())},pick(e){go(e.dataset.v)},
+  month(e){const d=dt(S.day.slice(0,7)+'-01');d.setMonth(d.getMonth()+ +e.dataset.v);const t=today(),i=iso(d);go(i.slice(0,7)===t.slice(0,7)?t:i)},
+  close(){show(null)},
+  new(e){book(e.dataset.m?{staffId:e.dataset.s,start:+e.dataset.m,date:S.day}:{})},
+  open(e){show({k:'open',id:e.dataset.v,date:S.day})},
+  svc(e){const f=S.sheet,v=e.dataset.v;f.svc=f.svc.includes(v)?f.svc.filter(x=>x!==v):[...f.svc,v];f.err='';sheet()},
+  stf(e){S.sheet.staffId=e.dataset.v;S.sheet.err='';sheet()},
+  meth(e){S.sheet.method=e.dataset.v;S.sheet.err='';sheet()},
+  bill(){const{id,date}=S.sheet,b=list(date).find(b=>b.id===id);const n=nowM(),fin=b.done??(date===today()&&n>b.start&&n<b.start+b.mins*2+30?n:b.start+b.mins),f={k:'bill',id,date,discount:num(b.discount)?String(b.discount):'',method:b.method||'',rating:num(b.rating),done:p2(Math.floor(fin/60)%24)+':'+p2(fin%60)};b.items.forEach((i,k)=>f['who'+k]=i.sid||b.staffId);show(f)},
+  edit(){const{id,date}=S.sheet,b=list(date).find(b=>b.id===id);show({k:'book',id,from:date,date,phone:b.phone,name:b.name,note:b.note||'',svc:b.items.map(i=>i.id),old:b.items,staffId:b.staffId,start:b.start})},
+  st(e){const{id,date}=S.sheet,b=list(date).find(b=>b.id===id),v=e.dataset.v;run(async()=>{
+    if(v==='booked'&&clash(b,b.start,b.mins))return fail('That time has since been booked. Make a new booking instead.');
+    await put(date,id,{...strip(b),status:v});show(null);
+    if(v==='booked')toast('Booking restored');else toast(v==='noshow'?'Marked as no-show':'Booking cancelled',async()=>{if(clash(b,b.start,b.mins))return toast('That time has since been booked.');await put(date,id,strip(b));toast('Booking restored')})})},
+  client(e){const c=clients.find(c=>c.id===e.dataset.v);show({k:'client',id:c.id,name:c.name,phone:c.phone,note:c.note||''})},
+  newClient(){show({k:'client',id:null,name:'',phone:'',note:''})},
+  again(){const{name,phone}=S.sheet;book({name,phone})},
+  cfg(){show({k:'cfg',...cfg})},
+  ed(e){const col=e.dataset.k;if(col==='staff'){const s=who(e.dataset.v)||{},o=Math.max(0,...crew.map(x=>num(x.order)))+1;return show({k:'emp',id:s.id||null,name:s.name||'',code:s.id?codeOf(s):'EMP-'+p2(o),gender:s.gender||'',role:s.role||'',spec:s.spec||'',phone:s.phone||'',joined:s.joined||'',from:s.from??'',to:s.to??'',salary:s.salary?String(s.salary):'',comm:s.comm?String(s.comm):'',status:s.status||'Active',access:s.access||'',photo:s.photo||''})}const x=(col==='staff'?staff:services).find(x=>x.id===e.dataset.v);show({k:'item',col,id:x?.id||null,name:x?.name||'',price:x?String(x.price??''):'',mins:x?String(x.mins??''):'30'})},
+  rm(){const{col,id}=S.sheet,x=(col==='staff'?staff:services).find(x=>x.id===id);run(async()=>{await db.doc(col+'/'+id).delete();show(null);const{id:_,...o}=x;toast(x.name+' removed',async()=>{await db.doc(col+'/'+id).set(o);toast(x.name+' is back')})})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b);else if(e.target===dlg)show(null)});
+dlg.addEventListener('submit',e=>{e.preventDefault();S.sheet.err='';$('err').textContent='';if(save[S.sheet.k])run(()=>save[S.sheet.k]({...S.sheet}))});
+dlg.addEventListener('close',()=>{S.sheet=null});
+dlg.addEventListener('input',e=>{const f=S.sheet,i=e.target.id;if(!f||!i)return;
+  f[i]=i==='start'?(e.target.value===''?null:+e.target.value):e.target.value;
+  const L=f.k==='nb'&&i.match(/^l([npw])(\d+)$/);if(L){f.lines[+L[2]][{n:'name',p:'price',w:'sid'}[L[1]]]=e.target.value;if(L[1]==='p')$('due').textContent=rs(due(f));return}
+  if((f.k==='book'||f.k==='nb')&&i==='phone'){const c=clients.find(c=>c.phone===phone(f.phone));if(c&&!f.name){f.name=c.name;$('name').value=c.name}}
+  if(i==='discount'&&f.k==='nb')$('due').textContent=rs(due(f));else if(i==='discount'){const b=list(f.date).find(b=>b.id===f.id);$('due').textContent=rs(Math.max(0,sub(b)-num(f.discount)))}});
+dlg.addEventListener('change',async e=>{if(e.target.id==='date'&&S.sheet?.date){const d=S.sheet.date;if(db&&!inMonth(d))try{const s=await db.doc('days/'+d).get();if(s.exists)days[d]=s.data()}catch{}if(S.sheet?.k==='book')sheet()}});
+main.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;vClients()}});
+
+const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px'));ro.observe(document.querySelector('header'));
+/* ---------- photos and videos ----------
+   A file is first kept in the app's own storage (up to 31 MB a piece; longer videos are split without re-encoding).
+   Photos also go straight to Google Drive. A page can send Drive less than 1 MB at a time, so videos go to Drive
+   with the 10 PM edit. Drive > "Salon AI App" > one folder per date. */
+const ROOT='Salon AI App',APP_MAX=3.9e9,DRIVE_MAX=7.2e5,FOLDER='application/vnd.google-apps.folder',GD='Google Drive';
+let clips=[],reels=[],drives={},lastRun=null,uidMe='owner',helper=false,Q=[],qBusy=false,usage=null,mediaReady=false;
+const dayName=d=>dt(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const okUrl=u=>/^https:\/\/drive\.google\.com\//.test(u||'')?u:'',okId=a=>/^[\w-]{16,64}$/.test(a||'')?a:'';
+const MB=n=>(num(n)/1e6).toFixed(num(n)<1e7?1:0)+' MB',myDrive=()=>drives[uidMe];
+const driveSay=e=>({needs_reauth:'Google Drive has signed out. Reconnect it .',server_not_connected:'No Google Drive is connected. Connect one , then try again.',server_not_found:'No Google Drive is connected. Connect one , then try again.',selection_required:'You have more than one Google Drive. Choose one when Claude asks, then try again.',approval_required:'Google Drive was not allowed. Try again and choose Allow.',not_in_manifest:'Google Drive was not allowed. Try again and choose Allow.',consent_required:'Google Drive was not allowed. Try again and choose Allow.',no_mcp:'Google Drive is not available here. Open the app inside Claude.',held_export:'Google Drive is not available here. Open the app inside Claude.'})[e?.code]||'Google Drive did not answer. Check your internet and try again.';
+/* Claude can have several Google Drives. Use the one that owns the salon folder; its connector has its own name. */
+const GD2='Google Drive 6ce6ab3a';let gdUse='';
+async function gdPick(m){
+  if(gdUse)return gdUse;let have=[];try{have=(await m.listTools()).servers.map(x=>x.server)}catch{}
+  if(!have.includes(GD2))return gdUse=GD;
+  const want=low(myDrive()?.owner);if(!want)return gdUse=GD2;
+  try{const f=(await m.callTool(GD2,'search_files',{query:"owner = 'me'",pageSize:1,excludeContentSnippets:true},{cache:false})).payload?.files?.[0];if(!f||low(f.owner)===want)return gdUse=GD2}catch(e){if(['approval_required','not_in_manifest','consent_required'].includes(e?.code))throw e}
+  return gdUse=GD;
+}
+async function gd(tool,a){const m=await window.claude?.use?.('mcp');if(!m)throw{code:'no_mcp'};return(await m.callTool(await gdPick(m),tool,a,...(tool==='search_files'?[{cache:false}]:[]))).payload}
+async function folder(title,parent){
+  const q=`title = '${title}' and mimeType = '${FOLDER}' and trashed = false and `+(parent?`parentId = '${parent}'`:"owner = 'me'");
+  const f=(await gd('search_files',{query:q,excludeContentSnippets:true}))?.files?.[0]||await gd('create_file',{title,contentMimeType:FOLDER,...(parent?{parentId:parent}:{})});
+  if(!f?.id)throw{code:'folder'};return f;
+}
+async function connect(){
+  gdUse='';
+  /* keep the folder already in use, whoever owns it now; make a new one only the first time */
+  const old=myDrive(),all=(await gd('search_files',{query:`title = '${ROOT}' and mimeType = '${FOLDER}' and trashed = false`,excludeContentSnippets:true}))?.files||[];
+  let f=old?.root&&all.find(x=>x.id===old.root);if(old?.root&&!f)throw{say:'This Google account cannot open your Salon AI App folder. Share the folder with it, or pick the other account.'};
+  if(!f)f=await folder(ROOT);
+  let me='';try{me=(await gd('search_files',{query:"owner = 'me'",pageSize:1,excludeContentSnippets:true}))?.files?.[0]?.owner||''}catch{}
+  const sh=await linkSheet(f.id);
+  await db.doc('drives/'+uidMe).set({...sh,root:f.id,url:okUrl(f.viewUrl),account:String(me||f.owner||''),owner:String(f.owner||''),days:old?.root===f.id?old.days||{}:{},...(old?.root===f.id?{reports:old.reports||{},billing:old.billing||'',...(old.media?{media:old.media,mediaUrl:old.mediaUrl||''}:{})}:{})});rcSoon();
+}
+async function mediaFolder(){const m=myDrive();if(m.media)return m.media;const f=await folder('Photos and Videos',m.root);await db.doc('drives/'+uidMe).update({media:f.id,mediaUrl:okUrl(f.viewUrl)});return f.id}
+async function dayFolder(d){
+  const m=myDrive();if(m.days?.[d]?.id)return m.days[d].id;
+  const f=await folder(dayName(d),await mediaFolder());await db.doc('drives/'+uidMe).update({days:{[d]:{id:f.id,url:okUrl(f.viewUrl)}}});return f.id;
+}
+/* A page can hand Drive less than 1 MB at a time, so videos are carried over by a Claude task that this starts right after an upload.
+   It is started once per batch, and again only for files still missing after 10 minutes. */
+const COPY='trig_01QtMj2XmNnAQq7vHgRqYLNp';let copyAt=0,copyT,copyNote='';
+const missing=()=>clips.filter(c=>!okUrl(c.driveUrl)&&c.by===uidMe);
+async function copyNow(force){
+  clearTimeout(copyT);if(!own||!db||!myDrive()?.root||!missing().length)return;
+  if(qBusy||Q.some(q=>!q.err)){copyT=setTimeout(copyNow,8000);return}
+  const c=await db.doc('config/copy').get(),last=c.exists?Date.parse(c.data().at)||0:0,wait=(force?6e4:6e5)-(Date.now()-last),fresh=missing().some(x=>Date.parse(x.at)>last);
+  if(!force&&!fresh&&wait>0||force&&wait>0){copyNote='Copying to Drive. This takes a few minutes.';if(S.tab==='videos')draw();return}
+  try{
+    await mediaFolder();const m=await window.claude.use('mcp');if(!m)throw{code:'no_mcp'};
+    await db.doc('config/copy').set({at:new Date().toISOString(),n:missing().length,err:''});await m.callTool('Claude Code Remote','fire_trigger',{trigger_id:COPY});copyNote='Copying to Drive. This takes a few minutes.';
+  }catch(e){copyNote='The copy to Drive could not start. Tap Copy now and choose Allow, or it goes at 10 PM.';try{await db.doc('config/copy').set({at:new Date(0).toISOString(),n:missing().length,err:String(e?.code||'')+' '+String(e?.message||'').slice(0,300)})}catch{}}
+  if(S.tab==='videos')draw();
+}
+/* Copies one piece of a phone video into a clean MP4, picture and sound, without re-encoding. Pieces start and end on key frames. */
+async function openVideo(file){
+  const bad=()=>{throw{say:'This video could not be read. Add it to the Drive folder directly.'}},rd=async(a,b)=>new DataView(await file.slice(a,b).arrayBuffer());
+  let at=0,mv=null;while(at+8<=file.size){const d=await rd(at,at+16);let n=d.getUint32(0),h=8;if(n===1&&d.byteLength>=16){n=Number(d.getBigUint64(8));h=16}if(!n)n=file.size-at;if(n<h)bad();if(d.getUint32(4)===0x6d6f6f76){mv=await rd(at+h,at+n);break}at+=n}
+  if(!mv)bad();
+  const u=i=>mv.getUint32(i),kids=(a,b)=>{const o=[];while(a+8<=b){const n=u(a)||b-a;if(n<8||a+n>b)break;o.push({k:String.fromCharCode(...[4,5,6,7].map(i=>mv.getUint8(a+i))),s:a,a:a+8,b:a+n});a+=n}return o},get=(x,...p)=>p.reduce((o,k)=>o&&kids(o.a,o.b).find(y=>y.k===k),x);
+  const track=(t)=>{
+    const st=get(t,'mdia','minf','stbl'),b=k=>get(st,k),md=get(t,'mdia','mdhd');if(!st||!b('stsd')||!b('stts')||!b('stsc')||!b('stsz')||!(b('stco')||b('co64')))return null;
+    const scale=u(md.a+(mv.getUint8(md.a)?20:12)),z=b('stsz').a,fx=u(z+4),N=u(z+8),size=i=>fx||u(z+12+i*4),dts=new Float64Array(N+1),pos=new Float64Array(N),cto=new Int32Array(N);let x=b('stts').a,i=0,T=0;
+    for(let e=0;e<u(x+4);e++)for(let c=u(x+8+e*8),d=u(x+12+e*8);c>0&&i<N;c--){dts[i++]=T;T+=d}dts[N]=T;if(i<N)return null;
+    if(b('ctts')){x=b('ctts').a;i=0;for(let e=0;e<u(x+4);e++)for(let c=u(x+8+e*8),o=mv.getInt32(x+12+e*8);c>0&&i<N;c--)cto[i++]=o}
+    const big=!!b('co64'),co=b(big?'co64':'stco').a,sc=b('stsc').a,runs=u(sc+4);i=0;
+    for(let c=0,r=0;c<u(co+4)&&i<N;c++){while(r+1<runs&&u(sc+8+(r+1)*12)<=c+1)r++;let o=big?Number(mv.getBigUint64(co+8+c*8)):u(co+8+c*4);for(let k=u(sc+12+r*12);k>0&&i<N;k--){pos[i]=o;o+=size(i++)}}
+    if(i<N)return null;const ks=b('stss');return{t,scale,N,size,dts,pos,cto,stsd:b('stsd'),keys:ks?Array.from({length:u(ks.a+4)},(_,e)=>u(ks.a+8+e*4)-1):null};
+  };
+  const all=kids(0,mv.byteLength).filter(x=>x.k==='trak'),kind=t=>{const h=get(t,'mdia','hdlr');return h?u(h.a+8):0};
+  const V=track(all.find(t=>kind(t)===0x76696465)||bad()),A=all.filter(t=>kind(t)===0x736f756e).map(track).find(t=>t&&u(t.stsd.a+12)===0x6d703461)||null;if(!V||V.N<2)bad();
+  const cat=(...l)=>{l=l.flat();const o=new Uint8Array(l.reduce((s,y)=>s+y.length,0));let q=0;for(const y of l){o.set(y,q);q+=y.length}return o},w=(...v)=>{const o=new DataView(new ArrayBuffer(v.length*4));v.forEach((y,k)=>o.setUint32(k*4,y>>>0));return new Uint8Array(o.buffer)},s4=s=>Uint8Array.from(s,c=>c.charCodeAt(0)),box=(k,...l)=>{const c=cat(...l);return cat(w(c.length+8),s4(k),c)},raw=(a,b)=>new Uint8Array(mv.buffer.slice(a,b));
+  const pack=(v,first)=>{const o=[];for(const y of v){if(o.length&&o[o.length-1]===y)o[o.length-2]++;else o.push(1,y)}return w(first,o.length/2,...o)};
+  const one=[0x10000,0,0,0,0x10000,0,0,0,0x40000000];
+  const trak=(R,f,e,id,at,vid)=>{const n=e-f,idx=Array.from({length:n},(_,i)=>f+i),low=vid?idx.reduce((m,k)=>Math.min(m,R.dts[k]-R.dts[f]+R.cto[k]),Infinity):0,off=idx.map(k=>R.cto[k]-low),len=R.dts[e]-R.dts[f],ms=Math.round(len/R.scale*1000),tk=get(R.t,'tkhd'),v1=mv.getUint8(tk.a)===1;
+    return box('trak',box('tkhd',w(7,0,0,id,0,ms),raw(tk.a+(v1?36:24),tk.b)),box('mdia',box('mdhd',w(0,0,0,R.scale,len,0x55c40000)),box('hdlr',w(0,0),s4(vid?'vide':'soun'),w(0,0,0),s4('Media\0')),box('minf',vid?box('vmhd',w(1,0,0)):box('smhd',w(0,0)),box('dinf',box('dref',w(0,1),box('url ',w(1)))),box('stbl',raw(R.stsd.s,R.stsd.b),box('stts',pack(idx.map(k=>R.dts[k+1]-R.dts[k]),0)),vid&&off.some(y=>y)?box('ctts',pack(off,off.some(y=>y<0)?0x1000000:0)):[],vid&&R.keys?(k=>box('stss',w(0,k.length,...k)))(R.keys.filter(k=>k>=f&&k<e).map(k=>k-f+1)):[],box('stsc',w(0,1,1,n,1)),box('stsz',w(0,0,n,...idx.map(R.size))),box('stco',w(0,1,at))))))};
+  const grab=(R,f,e,out)=>{let a=R.pos[f],b=a,n=0;for(let k=f;k<e;k++){if(R.pos[k]!==b){out.push(file.slice(a,b));a=b=R.pos[k]}b+=R.size(k);n+=R.size(k)}out.push(file.slice(a,b));return n};
+  const cutAt=(R,s)=>{let i=0;while(i<R.N&&R.dts[i]/R.scale<s)i++;return i};
+  return{seconds:V.dts[V.N]/V.scale,piece(from,max){
+    const ks=[...(V.keys||Array.from({length:V.N},(_,i)=>i)),V.N].filter(k=>k>from);let to=0,n=0,k=from;for(const e of ks){for(;k<e;k++)n+=V.size(k);if(n>max*.96)break;to=e}
+    if(!to)bad();if(to-from<2)to=Math.min(V.N,from+2);
+    const data=[],vb=grab(V,from,to,data);let a0=0,a1=0,ab=0;if(A){a0=cutAt(A,V.dts[from]/V.scale);a1=cutAt(A,V.dts[to]/V.scale);if(a1-a0>1)ab=grab(A,a0,a1,data);else a1=a0}
+    const ms=Math.round((V.dts[to]-V.dts[from])/V.scale*1000),ftyp=box('ftyp',s4('mp42'),w(1),s4('isommp42qt  ')),build=at=>box('moov',box('mvhd',w(0,0,0,1000,ms,0x10000,0x1000000,0,0,...one,0,0,0,0,0,0,3)),trak(V,from,to,1,at,true),a1>a0?trak(A,a0,a1,2,at+vb,false):[]),head=ftyp.length+build(0).length+8;
+    return{blob:new Blob([ftyp,build(head),w(vb+ab+8),s4('mdat'),...data],{type:'video/mp4'}),next:to<V.N?to:null,seconds:ms/1000};
+  }};
+}
+function photo(file,side,max){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onerror=()=>{URL.revokeObjectURL(u);no({say:'This photo could not be read. Save it as JPEG and add it again.'})};i.onload=()=>{
+  const go=(s,q)=>{const c=document.createElement('canvas'),k=Math.min(1,s/Math.max(i.naturalWidth,i.naturalHeight));c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);c.toBlob(b=>{if(!b){URL.revokeObjectURL(u);return no({say:'This photo could not be read.'})}if(b.size>max&&s>600)return go(s*.85,Math.max(.6,q-.06));URL.revokeObjectURL(u);ok(b)},'image/jpeg',q)};go(side,.88)};i.src=u})}
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+function pick(files){
+  const d=today();for(const f of files){const video=/^video\//.test(f.type)||/\.(mov|mp4|m4v)$/i.test(f.name),sig=f.name+'|'+f.size;
+    if(Q.some(q=>q.sig===sig)||clips.some(c=>c.sig===sig&&c.date===d)){toast(f.name+' is already added');continue}
+    Q.push({id:uid(),f,video,sig,date:d,note:'Waiting',err:''})}
+  vQueue();runQ();
+}
+async function store(q,blob,type,name,seconds){
+  const r=await SALON.upload(blob,{type,name,parent:await dayFolder(q.date),progress:n=>{q.note=(q.video?'Sending the video to Drive':'Sending the photo to Drive')+', '+n+'%';vQueue()}});
+  const c={date:q.date,name,asset:r.id,up:r.up,kind:q.video?'video':'photo',bytes:blob.size,seconds:seconds||0,at:new Date().toISOString(),by:uidMe,sig:q.sig,driveUrl:okUrl(r.driveUrl)||'https://drive.google.com/file/d/'+r.id+'/view',full:true,edited:false};
+  await db.doc('clips/'+r.id).set(c);return r.id;
+}
+async function runQ(){
+  if(qBusy)return;qBusy=true;let q;const say=t=>{q.note=t;vQueue()};
+  while(q=Q.find(x=>!x.err)){
+    try{
+      if(!db)throw{say:'The app is still opening. Try again in a moment.'};
+      const base=q.f.name.replace(/\.\w+$/,'').replace(/[^\w .()-]/g,'').trim().slice(0,60)||'file';
+      if(q.video){
+        say('Reading the video');q.v=q.v||await openVideo(q.f);q.n=q.n||0;q.from=q.from||0;const many=q.f.size>APP_MAX;
+        while(q.from!==null){const p=q.v.piece(q.from,APP_MAX);say(`Saving${many?' part '+(q.n+1):''} (${MB(p.blob.size)})`);await store(q,p.blob,'video/mp4',base+(many?' part '+(q.n+1):'')+'.mp4',p.seconds);q.n++;q.from=p.next}
+      }else{
+        if(!q.asset){say('Saving the photo');q.asset=await store(q,await photo(q.f,4000,9e6),'image/jpeg',base+'.jpg')}
+        if(false){try{const parentId=await dayFolder(q.date),f=await gd('create_file',{title:base+'.jpg',parentId,contentMimeType:'image/jpeg',disableConversionToGoogleType:true,base64Content:await b64(await photo(q.f,2400,DRIVE_MAX))});if(f?.id)await db.doc('clips/'+q.asset).update({driveUrl:okUrl(f.viewUrl)||'https://drive.google.com/file/d/'+encodeURIComponent(f.id)+'/view'})}catch(e){q.warn=driveSay(e)}}
+      }
+      Q=Q.filter(x=>x!==q);if(q.warn)toast('Saved in the app. '+q.warn);else if(!Q.some(x=>!x.err))toast('Everything is saved');
+    }catch(e){q.err=e?.say||({quota_or_state:'Google Drive is full.',too_large:'This file is too big. Add it to the Drive folder directly.'})[e?.code]||'Not saved. Check your internet and try again.'}
+    vQueue();
+  }
+  qBusy=false;meter();clearTimeout(copyT);copyT=setTimeout(copyNow,3000);
+}
+async function meter(){try{const a=await window.claude?.use?.('assets');if(a){usage=(await a.list()).usage;if(S.tab==='videos')draw()}}catch{}}
+const vQueue=()=>{const e=$('queue');if(e)e.innerHTML=Q.length?`<section class="card"><h2>Uploading</h2>${Q.map(q=>`<div class="row"><span>${esc(q.f.name)}<small>${esc(q.err||q.note)}</small></span>${q.err?`<span><button class="txt" data-a="again2" data-v="${q.id}">Try again</button> <button class="txt bad" data-a="drop" data-v="${q.id}">Remove</button></span>`:'<span></span>'}</div>`).join('')}<p class="mut">Keep the app open and the screen on until this finishes.</p></section>`:''};
+const thumb=c=>okId(c.asset)?(c.kind==='photo'?`<img loading="lazy" alt="" src="/_blob/t-${c.asset}">`:`<img loading="lazy" alt="" src="/_blob/t-${c.asset}">`):'';
+/* App storage empties itself. A file goes only when it is edited and "full" says Drive holds it in full quality (set by the copy and the 10 PM edit). Finished videos stay 7 days. */
+const doneClips=()=>clips.filter(c=>c.edited===true&&c.full===true&&okUrl(c.driveUrl)&&okId(c.asset));
+const doneReels=()=>reels.filter(r=>r.full===true&&okUrl(r.driveUrl)&&r.id<add(today(),-6)&&(okId(r.asset)||(r.photos||[]).some(okId)));
+let sweeping=false,sweepAt=0;
+async function sweep(){
+  if(sweeping||!own||!db||S.sheet||Date.now()-sweepAt<6e4||!(doneClips().length||doneReels().length))return;
+  sweeping=true;sweepAt=Date.now();
+  try{const as=await window.claude.use('assets');if(as){const gone=new Set((await as.list()).assets?.map(a=>a.id)||[]),del=async a=>{if(okId(a)&&(!gone.size||gone.has(a)))await as.delete(a)};
+    for(const c of doneClips()){await del(c.asset);await db.doc('clips/'+c.id).update({asset:''})}
+    for(const r of doneReels()){await del(r.asset);for(const x of r.photos||[])await del(x);await db.doc('reels/'+r.id).update({asset:'',photos:[]})}
+    meter()}}catch{}
+  sweeping=false;
+}
+function vVideos(){
+  const m=myDrive(),by={};clips.forEach(c=>(by[c.date]=by[c.date]||[]).push(c));const ds=Object.keys(by).sort().reverse().slice(0,21);
+  const next=nowM()<1320?'Tonight at 10 PM':'Tomorrow at 10 PM',wait=clips.filter(c=>!c.edited).length;
+  main.innerHTML=warn()+`<div class="pad"><button class="go" data-a="pick">Add photos or videos</button><div id="queue"></div>
+  <section class="card"><h2>Ready videos</h2>${reels.map(r=>`<button class="row" data-a="reel" data-v="${esc(r.id)}"><span class="th">${okId(r.asset)?`<img loading="lazy" alt="" src="/_blob/t-${r.asset}">`:''}</span><span class="grow">${esc(dayName(r.id))}<small>${num(r.seconds)?Math.round(r.seconds)+' seconds, ':''}${num(r.count)} clips used</small></span><span class="txt">${okId(r.asset)?'Watch':'In Drive'}</span></button>`).join('')||'<p>Your first edited video will show here after the 10 PM edit.</p>'}
+  <div class="row"><span>Next edit<small>${wait?wait+(wait>1?' new files':' new file')+' waiting':'Nothing waiting yet'}</small></span><span>${next}</span></div>${lastRun?.note?`<div class="row"><span>Last edit<small>${esc(lastRun.note)}</small></span></div>`:''}</section>
+  <section class="card"><h2>Google Drive</h2>${m?`<div class="row"><span>${esc(m.owner||'Connected')}<small>${ROOT}, Photos and Videos, one folder per date</small></span>${okUrl(m.url)?`<a class="txt" target="_blank" rel="noopener" href="${esc(okUrl(m.mediaUrl)||m.url)}">Open</a>`:''}</div>${missing().length?`<div class="row"><span style="font-weight:400">${missing().length} file${missing().length>1?'s':''} not in Drive yet<small>${esc(copyNote||'Copied a few minutes after you upload')}</small></span><button class="txt" data-a="copyNow">Copy now</button></div>`:''}`:helper?'<p>New files go to the salon’s Google Drive with the 10 PM edit.</p>':'<p>Not connected. Files stay in this app only.</p>'}</section>
+  ${ds.map(d=>{const f=m?.days?.[d];return`<section class="card"><h2>${esc(dayName(d))}${okUrl(f?.url)?`<a class="txt" target="_blank" rel="noopener" href="${esc(f.url)}">Drive folder</a>`:''}</h2>${(n=>n?`<div class="row"><span>${n} file${n>1?'s':''} edited<small>Saved in Google Drive, cleared from the app</small></span></div>`:'')(by[d].filter(c=>!okId(c.asset)).length)}<div class="grid">${by[d].filter(c=>okId(c.asset)).sort((a,b)=>a.at<b.at?-1:1).map(c=>`<button data-a="clip" data-v="${esc(c.id)}" aria-label="${esc(c.name)}">${thumb(c)}<small>${okUrl(c.driveUrl)?'In Drive':m?'Going to Drive':'In app'}</small></button>`).join('')}</div></section>`}).join('')}
+  ${usage?`<section class="card"><h2>App storage</h2><div class="meter"><i style="width:${Math.min(100,usage.bytes/usage.maxBytes*100)}%"></i></div><p class="mut">${MB(usage.bytes)} of ${MB(usage.maxBytes)} used</p><p class="mut">New photos and videos wait here for the 10 PM edit. After the finished video and the originals are saved in Google Drive, the originals are cleared from here automatically. Finished videos stay here for 7 days, then play from Drive. Nothing here uses your phone’s storage.</p></section>`:''}</div>`;
+  vQueue();
+}
+function mediaSheet(f){
+  if(f.k==='drive'){const m=myDrive();return hd(m?'Google Drive':'Which Google Drive should save your data?')+(m?`<p>Files are going to <b>${esc(m.owner||'your connected Drive')}</b>.</p>`:`<p>Everything goes to the Google Drive connected to your Claude account, in a folder called ${ROOT}: a sheet with your bookings, clients and earnings, and a folder of photos and videos for each date.</p>`)+er()+`<button type="button" class="go" data-a="connect">${m?'Check the connected Drive again':'Connect Google Drive'}</button><p>To use a different Google account, open Google Drive under Connectors in Claude and choose Add another account. Then tap the button above and pick that account.</p>`+(m?'':'<button type="button" class="alt" data-a="close">Not now</button>')}
+  if(f.k==='clip'){const c=clips.find(c=>c.id===f.id);if(!c)return'';const u='/_blob/'+okId(c.asset);return hd(c.name)+(c.kind==='photo'||num(c.bytes)>2e7?`<img class="full" alt="${esc(c.name)}" src="/_blob/b-${okId(c.asset)}">`:`<video class="full" controls playsinline src="${u}"></video>`)+`<p>${esc(dayName(c.date))}, ${MB(c.bytes)}</p>${okUrl(c.driveUrl)?`<a class="alt" target="_blank" rel="noopener" href="${esc(c.driveUrl)}">Open in Drive</a>`:''}${er()}${f.sure?'<p>This removes it from the app. The file stays in Google Drive.</p><button type="button" class="alt bad" data-a="rmClip">Yes, remove it</button>':'<button type="button" class="alt bad" data-a="sure">Remove from app</button>'}`}
+  const r=reels.find(r=>r.id===f.id);if(!r)return'';return hd(dayName(r.id))+(okId(r.asset)?`<video class="full" controls playsinline src="/_blob/${r.asset}"></video>`:'')+(okUrl(r.driveUrl)?`<a class="go" target="_blank" rel="noopener" href="${esc(r.driveUrl)}">Open in Drive to share</a>`:'')+((r.photos||[]).some(okId)?`<div class="lb">Edited photos<div class="grid">${r.photos.filter(okId).map(p=>`<img loading="lazy" alt="Edited photo" src="/_blob/${p}">`).join('')}</div></div>`:'');
+}
+async function dropClip(c){const as=await window.claude.use('assets');if(!as)throw{code:'invalid_argument'};if(okId(c.asset))await as.delete(c.asset);await db.doc('clips/'+c.id).delete()}
+const mediaAct={
+  pick(){$('files').click()},drive(){show({k:'drive'})},copyNow(){copyNote='Starting. .';draw();copyNow(true)},clip(e){show({k:'clip',id:e.dataset.v})},reel(e){show({k:'reel',id:e.dataset.v})},sure(){S.sheet.sure=true;sheet()},
+  connect(e){run(async()=>{e.textContent='Connecting. ';try{await connect();show(null);toast('Google Drive connected');}catch(x){sheet();fail(x?.say?x.say:x?.code==='folder'||x?.code!=='quota_exceeded'?driveSay(x):why(x))}})},
+  again2(e){const q=Q.find(q=>q.id===e.dataset.v);if(q)q.err='';vQueue();runQ()},drop(e){Q=Q.filter(q=>q.id!==e.dataset.v);vQueue()},
+  rmClip(){const c=clips.find(c=>c.id===S.sheet.id);run(async()=>{await dropClip(c);show(null);toast('Removed from the app');meter()})}
+};
+function watchMedia(){
+  const rows=s=>s.docs.map(x=>({...x.data(),id:x.id})),re=()=>{if(S.tab==='videos')draw()};
+  db.collection('clips').onSnapshot(s=>{clips=rows(s);if(!s.metadata.fromCache)setTimeout(sweep,1500);if(!missing().length)copyNote='';re();if(!s.metadata.fromCache&&!copyT)copyT=setTimeout(copyNow,20000);if(!s.metadata.fromCache)touch('Photos and videos')},bad);
+  db.collection('reels').onSnapshot(s=>{reels=rows(s).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.id)).sort((a,b)=>a.id<b.id?1:-1);if(!s.metadata.fromCache)setTimeout(sweep,1500);re()},bad);
+  db.doc('config/lastrun').onSnapshot(s=>{lastRun=s.exists?s.data():null;re()},bad);
+  db.collection('drives').onSnapshot(s=>{drives=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));re();if(!s.metadata.fromCache&&dirty.size)touch([...dirty][0]);if(!s.metadata.fromCache&&!mediaReady){mediaReady=true;if(!myDrive()&&!helper&&!S.sheet)show({k:'drive'})}},bad);
+  meter();
+}
+$('files').addEventListener('change',e=>{pick(e.target.files);e.target.value=''});
+/* ---------- Google Sheet ----------
+   "Salon Data" in the same Drive folder and the app are linked both ways. The hidden "App check" column holds a
+   fingerprint of the row as the app last wrote it: if the row no longer matches it, someone edited the sheet, and the edit goes into the app.
+   Otherwise the app's version goes into the sheet. A row with no ID is new and is added to the app. */
+const GS='Google Sheets',SHEET='Salon Data',GSHEET='application/vnd.google-apps.spreadsheet';
+const TABS={Bookings:['Date','Time','Client','Mobile','Services','Staff','Minutes','Status','Price','Discount','Earned','Paid by','Note','ID','App check'],Clients:['Client','Mobile','Visits','Total spent','Last visit','Note','ID','App check'],Services:['Service','Price','Minutes','Status','ID','App check'],Staff:['Employee','Employee ID','Gender','Designation','Specialization','Mobile','Joined','Works from','Works to','Salary','Commission %','Employment','ID','App check'],'Photos and videos':['Date','File','Type','Size in MB','Edited','Drive link','ID'],'Staff services':['Date','Employee','Customer','Service','Start','Finish','Minutes','Amount','Payment','Commission','Rating','ID'],Attendance:['Date','Employee','Attendance','ID'],Billing:['Date','Bill no','Client','Mobile','Services','Subtotal','Discount','Total','Paid by','Receipt','ID']};
+const dirty=new Set();let sheetT,sheetBusy=false,sheetNote='';
+const okSheet=u=>/^https:\/\/docs\.google\.com\//.test(u||'')?u:'';
+async function gs(tool,a){const m=await window.claude?.use?.('mcp');if(!m)throw{code:'no_mcp'};const r=await m.callTool(GS,tool,{spreadsheetId:myDrive().sheet,...a},...(tool==='get_values'?[{cache:false}]:[]));return r.payload?.content||r.payload||{}}
+const col=n=>String.fromCharCode(64+n),isDay=v=>/^\d{4}-\d\d-\d\d$/.test(v),cell=v=>typeof v==='number'||isDay(v)||v===''?v:"'"+v;
+const word={booked:'Booked',done:'Paid',noshow:'No-show',cancelled:'Cancelled'};
+const norm=v=>{v=String(v??'').trim();return/^₹?\s?-?[\d,]+(\.\d+)?$/.test(v)?String(+v.replace(/[₹,\s]/g,'')):v};
+const print_=c=>{let h=5381;for(const x of c.map(norm).join('\u0001'))h=(h*33^x.codePointAt(0))>>>0;return'c'+h.toString(36)};
+const bRow=b=>{const d=b.status==='done';return[b.date,tm(b.start),b.name,b.phone||'',names(b),b.staffName||'',num(b.mins),word[b.status]||'',sub(b),d?num(b.discount):'',d?num(b.total):'',d?b.method||'':'',b.note||'',b.id]};
+const cRow=c=>{const v=Object.values(c.v||{}).filter(Boolean);return[c.name,c.phone||'',v.length,v.reduce((t,x)=>t+num(x.t),0),v.map(x=>x.d).sort().pop()||'',c.note||'',c.id]};
+const sRow=(s,on='Active')=>[s.name,num(s.price),num(s.mins),on,s.id],pRow=s=>[s.name,codeOf(s),s.gender||'',s.role||'',s.spec||'',s.phone||'',s.joined||'',s.from!=null?tm(s.from):'',s.to!=null?tm(s.to):'',num(s.salary),num(s.comm),s.status||'Active',s.id];
+const rowsOf={
+  Bookings:()=>Object.keys(days).filter(inMonth).flatMap(list).map(bRow),Clients:()=>clients.map(cRow),Services:()=>services.map(x=>sRow(x)),Staff:()=>crew.map(pRow),'Staff services':()=>Object.keys(days).filter(inMonth).flatMap(d=>recsOf(d,days[d])).map(r=>[r.d,r.sn||'',r.c,r.s,tm(r.st),tm(r.en),r.m,r.a,r.p,r.cm,r.rt||'',r.id]),Billing:()=>Object.keys(days).filter(inMonth).flatMap(doneOn).map(b=>[b.date,b.no||'',b.name,b.phone||'',names(b),sub(b),num(b.discount),num(b.total),b.method||'',okUrl(b.rc),b.id]),Attendance:()=>Object.keys(att).flatMap(d=>Object.entries(att[d]).filter(([,v])=>v).map(([i,v])=>[d,who(i)?.name||'',v,d+'_'+i])),
+  'Photos and videos':()=>clips.map(c=>[c.date,c.name,c.kind==='photo'?'Photo':'Video',Math.round(num(c.bytes)/1e5)/10,c.edited?'Yes':'No',okUrl(c.driveUrl),c.id])
+};
+const no=t=>{throw{say:t}},low=v=>String(v??'').trim().toLowerCase();
+function readDay(v){v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d\d?)-(\d\d?)$/);if(!m){const n=v.match(/^(\d\d?)[\/.-](\d\d?)[\/.-](\d{4})$/);if(n)m=[0,n[3],n[2],n[1]]}if(!m)no('write the date like 2027-01-31');const d=`${m[1]}-${p2(+m[2])}-${p2(+m[3])}`;return iso(dt(d))===d?d:no('this date does not exist')}
+function readTime(v){const m=String(v||'').trim().match(/^(\d\d?)(?:[:.](\d\d))?(?::\d\d)?\s*([ap])?\.?m?\.?$/i);if(!m)no('write the time like 11:30 AM');let h=+m[1];if(m[3])h=h%12+(m[3].toLowerCase()==='p'?12:0);const t=h*60+ +(m[2]||0);return t<1440?t:no('write the time like 11:30 AM')}
+const amount=(v,what)=>{const n=v===''||v==null?0:+norm(v);return n>=0?n:no(what+' must be a number')};
+async function dayOf(d){if(!inMonth(d)){const x=await db.doc('days/'+d).get();days[d]=x.exists?x.data():{date:d,b:{}}}return days[d]?.b||{}}
+const takeIn={
+  async Clients([name,ph,,,,note],id){
+    name=String(name||'').trim();ph=phone(ph||'');if(!name)no('the client needs a name');if(ph&&!okPh(ph))no('the mobile number needs 10 digits');
+    if(ph&&clients.some(c=>c.phone===ph&&c.id!==id))no('another client already has this mobile number');
+    const c={...(clients.find(c=>c.id===id)||{v:{}}),name,phone:ph,note:String(note||'').trim()};c.id=id||uid();const{id:_,...o}=c;await db.doc('clients/'+c.id).set(o);return cRow(c);
+  },
+  async Services([name,price,mins,st],id){
+    name=String(name||'').trim();if(!name)no('the service needs a name');const old=services.find(x=>x.id===id),x={name,price:amount(price,'Price'),mins:+norm(mins)||30,order:old?num(old.order):Math.max(0,...services.map(x=>num(x.order)))+1};if(x.mins<5||x.mins>600)no('minutes must be from 5 to 600');id=id||uid();
+    if(low(st)==='removed'){if(old)await db.doc('services/'+id).delete();return sRow({...x,id},'Removed')}await db.doc('services/'+id).set(x);return sRow({...x,id});
+  },
+  async Staff([name,code,gender,role,spec,ph,joined,from,to,sal,comm,st],id){
+    name=String(name||'').trim();ph=phone(ph||'');if(!name)no('the employee needs a name');if(crew.some(s=>s.id!==id&&s.status!=='Left'&&low(s.name)===low(name)))no('another employee has this name');if(ph&&!okPh(ph))no('the mobile number needs 10 digits');
+    const old=who(id),t=v=>String(v||'').trim()?readTime(v):null,order=old?num(old.order):Math.max(0,...crew.map(x=>num(x.order)))+1,status=!low(st)?'Active':['Active','On leave','Left'].find(x=>low(x)===low(st))||no('employment must be Active, On leave or Left');
+    const x={...(old||{access:'',photo:''}),name,code:String(code||'').trim()||'EMP-'+p2(order),gender:String(gender||'').trim(),role:String(role||'').trim(),spec:String(spec||'').trim(),phone:ph,joined:String(joined||'').trim()?readDay(joined):'',from:t(from),to:t(to),salary:amount(sal,'Salary'),comm:amount(comm,'Commission'),status,order};if(x.comm>100)no('commission must be from 0 to 100');
+    id=id||uid();const{id:_,...o}=x;await db.doc('staff/'+id).set(o);if(status==='Left'&&old?.access)await revoke(old.access);return pRow({...o,id});
+  },
+  async Bookings([d,t,name,ph,sv,sf,,stt,,disc,,by,note],id,was){
+    const date=readDay(d),start=readTime(t);name=String(name||'').trim();ph=phone(ph||'');if(!name)no('the booking needs a client name');if(ph&&!okPh(ph))no('the mobile number needs 10 digits');
+    const old=id&&was?(await dayOf(was))[id]:null,items=String(sv||'').split(',').map(x=>x.trim()).filter(Boolean).map(n=>{const o=old?.items?.find(i=>low(i.name)===low(n)),s=services.find(s=>low(s.name)===low(n));return o||(s?{id:s.id,name:s.name,price:num(s.price),mins:num(s.mins)}:no(`"${n}" is not one of your services`))});if(!items.length)no('add at least one service');
+    const st=staff.find(x=>low(x.name)===low(sf))||(old&&low(old.staffName)===low(sf)?{id:old.staffId,name:old.staffName}:no(`"${sf||''}" is not one of your staff`));
+    const status=low(stt)?Object.keys(word).find(k=>low(word[k])===low(stt))||no('status must be Booked, Paid, No-show or Cancelled'):'booked',mins=old?.direct?old.mins:Math.max(15,items.reduce((a,i)=>a+num(i.mins),0));id=id||uid();
+    await dayOf(date);if(!old?.direct&&(status==='booked'||status==='done')&&clash({date,id,staffId:st.id},start,mins))no(st.name+' already has a booking at this time');
+    const b={name,phone:ph,note:String(note||'').trim(),clientId:null,staffId:st.id,staffName:st.name,items,start,mins,status,...(old?.direct?{direct:true}:{}),...(old?.no?{no:old.no}:{})};
+    if(status==='done'){const s=sub(b);b.discount=amount(disc,'Discount');if(b.discount>s)no('the discount is more than the price');b.method=['Cash','UPI','Card'].find(m=>low(m)===low(by||'cash'))||no('Paid by must be Cash, UPI or Card');Object.assign(b,finish(b,{discount:b.discount,method:b.method,done:old?.status==='done'?old.done:undefined,rating:old?.rating}))}
+    let c=ph&&clients.find(c=>c.phone===ph);if(ph&&!c){c={id:uid(),name,phone:ph,note:'',v:{}};await db.doc('clients/'+c.id).set({name,phone:ph,note:'',v:{}});clients.push(c)}b.clientId=c?c.id:null;
+    await put(date,id,b);if(was&&was!==date&&old)await put(was,id,null);
+    if(old?.clientId&&old.clientId!==b.clientId&&clients.some(c=>c.id===old.clientId))await db.doc('clients/'+old.clientId).update({v:{[id]:null}});
+    if(c)await db.doc('clients/'+c.id).update({v:{[id]:status==='done'?visit(b,date):null}});
+    return bRow({...b,id,date});
+  }
+};
+async function makeSheet(id){
+  const T=Object.keys(TABS),m=await window.claude.use('mcp'),call=(t,a)=>m.callTool(GS,t,{spreadsheetId:id,...a}),head={userEnteredFormat:{backgroundColorStyle:{rgbColor:{red:.03,green:.4,blue:.37}},textFormat:{bold:true,foregroundColorStyle:{rgbColor:{red:1,green:1,blue:1}}}}},date={userEnteredFormat:{numberFormat:{type:'DATE',pattern:'yyyy-mm-dd'},horizontalAlignment:'LEFT'}};
+  await call('update_spreadsheet',{requests:[...[...T,'Earnings'].flatMap((title,i)=>[{addSheet:{properties:{title,sheetId:i+1,index:i,gridProperties:{rowCount:1000,columnCount:15,frozenRowCount:1}}}},{repeatCell:{range:{sheetId:i+1,startRowIndex:0,endRowIndex:1},cell:head,fields:'userEnteredFormat'}}]),...[1,T.indexOf('Photos and videos')+1,T.indexOf('Staff services')+1,T.indexOf('Attendance')+1,T.indexOf('Billing')+1,T.length+1].map(sheetId=>({repeatCell:{range:{sheetId,startRowIndex:1,startColumnIndex:0,endColumnIndex:1},cell:date,fields:'userEnteredFormat'}})),...TWO.map(t=>[t,T.indexOf(t)]).map(([t,i])=>({updateDimensionProperties:{range:{sheetId:i+1,dimension:'COLUMNS',startIndex:TABS[t].length-1,endIndex:TABS[t].length},properties:{hiddenByUser:true},fields:'hiddenByUser'}})),{deleteSheet:{sheetId:0}}]});
+  for(const t of T)await call('update_values',{range:`${t}!A1:${col(TABS[t].length)}1`,values:[TABS[t]]});
+  const q=(a,by,l)=>`=IFERROR(QUERY(Bookings!A2:N,"select ${a} where H = 'Paid' group by ${by} label ${l}",0),"No bills yet")`;
+  await call('update_formulas',{range:'Earnings!A1:I1',formulas:[[q('A, count(N), sum(J), sum(K)',"A order by A desc","A 'Date', count(N) 'Bills', sum(J) 'Discount', sum(K) 'Earned'"),null,null,null,null,q('F, sum(K)','F',"F 'Staff', sum(K) 'Earned'"),null,null,q('L, sum(K)','L',"L 'Paid by', sum(K) 'Earned'")]]});
+}
+async function linkSheet(root){
+  let f=(await gd('search_files',{query:`title = '${SHEET}' and mimeType = '${GSHEET}' and trashed = false and parentId = '${root}'`,excludeContentSnippets:true}))?.files?.[0];
+  if(!f){f=await gd('create_file',{title:SHEET,contentMimeType:GSHEET,parentId:root});if(!f?.id)throw{code:'folder'};await makeSheet(f.id)}
+  return{sheet:f.id,sheetUrl:okSheet(f.viewUrl)||'https://docs.google.com/spreadsheets/d/'+encodeURIComponent(f.id)+'/edit'};
+}
+function touch(t){dirty.add(t);clearTimeout(sheetT);sheetT=setTimeout(syncSheet,3000)}
+const me_=uid(),TWO=['Staff','Services','Clients','Bookings'];const ORD=[...TWO,'Photos and videos','Staff services','Attendance','Billing'];let problems={};
+async function syncSheet(){
+  if(sheetBusy||!db||!loaded||!myDrive()?.sheet||!dirty.size)return;sheetBusy=true;let t;
+  try{
+    while(t=Object.keys(TABS).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).find(x=>dirty.has(x))){
+      if(!(await db.doc('config/synclock').acquire({holder:me_,ttlMs:30000})).acquired){clearTimeout(sheetT);sheetT=setTimeout(syncSheet,8000);break}
+      const H=TABS[t],E=col(H.length),I=H.indexOf('ID'),two=TWO.includes(t);dirty.delete(t);
+      const have=(await gs('get_values',{range:`${t}!A1:${E}20000`})).values||[];if(String(have[0]?.[I])!=='ID')throw{code:'headers'};
+      const full=r=>two?[...r.map(cell),print_(r.slice(0,I))+(t==='Bookings'?'|'+r[0]:'')]:r.map(cell),write=(i,r)=>gs('update_values',{range:`${t}!A${i+1}:${E}${i+1}`,values:[full(r)]});
+      const app=new Map(rowsOf[t]().map(r=>[r[I],r])),seen=new Set(),bad=[];
+      for(let i=1;i<have.length;i++){
+        const x=have[i],id=String(x[I]||''),c=Array.from({length:I},(_,k)=>x[k]??'');if(!id&&!c.some(v=>String(v).trim()))continue;
+        if(id&&seen.has(id)){bad.push(`${t} row ${i+1}: this ID is already used above. Clear the ID to make it a new row.`);continue}if(id)seen.add(id);
+        const[fp,was]=String(x[I+1]||'').split('|'),mine=app.get(id),eq=mine&&c.every((v,k)=>norm(v)===norm(mine[k]));
+        if(two&&print_(c)!==fp){
+          if(eq){await write(i,mine);continue}
+          try{const n=await takeIn[t](c,id&&/^[\w-]{1,60}$/.test(id)?id:'',was);seen.add(n[I]);await write(i,n)}catch(e){if(!e?.say)throw e;bad.push(`${t} row ${i+1}: ${e.say}.`)}
+        }else if(mine){if(!eq)await write(i,mine)}
+        else if(t==='Services'){const k=H.indexOf('Status');if(c[k]!=='Removed'){c[k]='Removed';await write(i,[...c,id])}}
+      }
+      const fresh=[...rowsOf[t]()].filter(r=>!seen.has(r[I])).map(full);for(let i=0;i<fresh.length;i+=200)await gs('append_values',{range:`${t}!A1`,values:fresh.slice(i,i+200)});
+      problems[t]=bad;
+    }
+    const all=Object.values(problems).flat();sheetNote=all.length?'Fix in the sheet: '+all.slice(0,3).join(' ')+(all.length>3?` And ${all.length-3} more.`:''):'In step with the app';
+  }catch(e){if(t)dirty.add(t);sheetNote=e?.code==='headers'?'The first row of the '+t+' tab was changed. Put the headings back as they were.':driveSay(e).replaceAll('Google Drive','Google Sheets')}
+  sheetBusy=false;if(S.tab==='setup'||S.tab==='clients')draw();
+}
+const pullSheet=()=>{if(!document.hidden&&db&&loaded&&myDrive()?.sheet){TWO.forEach(t=>dirty.add(t));syncSheet()}};
+setInterval(pullSheet,60000);document.addEventListener('visibilitychange',pullSheet);
+/* ---------- staff performance ----------
+   Every paid bill is split into one record per service, under the person who did it. Nothing is counted twice: customers are
+   counted once per person. The commission rate is stored on the bill, so a later change does not rewrite the past. */
+let hist={},att={},attMonths=new Set(),own=true,portal=null,loadingR=false;
+const who=id=>crew.find(s=>s.id===id),r2=n=>Math.round(n*100)/100,ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>[...x][0]||'').join('').toUpperCase();
+const codeOf=s=>s.code||'EMP-'+p2(num(s.order)||1),face=(s,c='')=>`<span class="face ${c}">${okId(s.photo)?`<img alt="" src="/_blob/${s.photo}">`:esc(ini(s.name))}</span>`;
+const ATT=['Present','Half day','Leave','Absent'];
+function finish(b,o){
+  const g=sub(b),disc=num(o.discount);let left=r2(g-disc);
+  const items=b.items.map((i,n)=>{const sid=o.sids?.[n]||i.sid||b.staffId,p=who(sid),amt=n===b.items.length-1?left:r2(num(i.price)-(g?disc*num(i.price)/g:0));left=r2(left-amt);const cr=i.cr!=null&&(i.sid||b.staffId)===sid?num(i.cr):num(p?.comm);return{...i,sid,sn:p?.name||(sid===b.staffId?b.staffName:i.sn)||'',amt,cr}});
+  return{...b,items,status:'done',discount:disc,total:g-disc,method:o.method,done:o.done??b.done??b.start+b.mins,rating:num(o.rating)};
+}
+const visit=(b,d)=>({d,s:names(b),t:num(b.total),w:[...new Set(b.items.map(i=>i.sn||b.staffName))].join(', '),sid:[...new Set(b.items.map(i=>i.sid||b.staffId))]});
+function recsOf(date,doc){
+  const out=[];for(const[id,b]of Object.entries(doc?.b||{})){if(!b||b.status!=='done')continue;
+    const plan=(b.items||[]).reduce((t,i)=>t+num(i.mins),0)||1,real=num(b.done)>b.start?b.done-b.start:b.mins,c=clients.find(c=>c.id===b.clientId);let t=b.start,left=num(b.total),g=sub(b)||1;
+    (b.items||[]).forEach((i,n)=>{const m=real*num(i.mins)/plan,sid=i.sid||b.staffId,a=i.amt!=null?num(i.amt):r2(num(b.total)*num(i.price)/g);out.push({id:id+'-'+(n+1),b:id,d:date,c:b.name,k:b.phone||low(b.name),s:i.name,st:Math.round(t),en:Math.round(t+m),m:Math.round(m),a,p:'Paid',cm:r2(a*num(i.cr)/100),rt:num(b.rating),sid,sn:i.sn||b.staffName,ret:!!c&&Object.values(c.v||{}).some(v=>v&&v.d<date&&(v.sid||[]).includes(sid))});t+=m})}
+  return out.sort((a,b)=>a.st-b.st);
+}
+const monthsIn=(a,b)=>{const o=[];for(let d=dt(a.slice(0,7)+'-01');iso(d)<=b;d.setMonth(d.getMonth()+1))o.push(iso(d).slice(0,7));return o};
+const docsIn=m=>m===month?days:hist[m];
+async function need(a,b){
+  for(const m of monthsIn(a,b)){
+    if(!own){if(!hist[m]){const s=await db.doc('portal/'+uidMe+'/months/'+m).get();hist[m]=s.exists?s.data().r||[]:[]}continue}
+    if(m!==month&&!hist[m]){const s=await db.collection('days').where('date','>=',m+'-01').where('date','<=',m+'-31').get();hist[m]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))}
+    if(!attMonths.has(m)){const s=await db.collection('att').where('date','>=',m+'-01').where('date','<=',m+'-31').get();s.docs.forEach(d=>att[d.id]=d.data().s||{});attMonths.add(m)}
+  }
+}
+const ready_=(a,b)=>monthsIn(a,b).every(m=>own?(m===month||hist[m])&&attMonths.has(m):hist[m]);
+function recs(a,b,sid){
+  const o=[];for(const m of monthsIn(a,b)){const D=docsIn(m);if(!D)continue;if(!own){o.push(...D.filter(r=>r.d>=a&&r.d<=b));continue}for(const d of Object.keys(D).sort())if(d>=a&&d<=b&&d.startsWith(m))o.push(...recsOf(d,D[d]))}
+  return sid?o.filter(r=>r.sid===sid):o;
+}
+function stats(l){const cu=new Set(l.map(r=>r.k)),rt=[...new Map(l.filter(r=>r.rt).map(r=>[r.b,r.rt])).values()],re=new Set(l.filter(r=>r.ret).map(r=>r.k));return{cust:cu.size,serv:l.length,rev:r2(l.reduce((t,r)=>t+r.a,0)),comm:r2(l.reduce((t,r)=>t+r.cm,0)),avg:l.length?Math.round(l.reduce((t,r)=>t+r.m,0)/l.length):0,ret:re.size,keep:cu.size?Math.round(re.size/cu.size*100):0,rate:rt.length?Math.round(rt.reduce((a,b)=>a+b,0)/rt.length*10)/10:0,rated:rt.length}}
+const RANGES={today:'Today',yday:'Yesterday',week:'This week',month:'This month',last:'Last month',year:'This year',custom:'Custom dates'};
+function span(k=S.st.r){
+  const t=today(),ms=t.slice(0,8)+'01',end=m=>{const d=dt(m);d.setMonth(d.getMonth()+1);d.setDate(0);return iso(d)};
+  if(k==='yday')return[add(t,-1),add(t,-1)];if(k==='week'){const a=add(t,-((dt(t).getDay()+6)%7));return[a,t]}if(k==='month')return[ms,t];if(k==='last'){const d=dt(ms);d.setMonth(d.getMonth()-1);return[iso(d),end(iso(d))]}if(k==='year')return[t.slice(0,4)+'-01-01',t];
+  if(k==='custom'){const a=S.st.a||t,b=S.st.b||t;return a<=b?[a,b]:[b,a]}return[t,t];
+}
+const sayRange=(a,b)=>a===b?dayName(a):dayName(a)+' to '+dayName(b);
+const M={cust:['Customers served',v=>v],serv:['Services completed',v=>v],rev:['Revenue',rs],comm:['Commission',rs],avg:['Average service time',v=>v?v+' min':'None'],keep:['Customer retention',v=>v+'%'],rate:['Customer rating',v=>v?v+' of 5':'None']};
+const upcoming=sid=>{if(!own)return(portal?.up||[]);const t=today(),n=nowM();return[...new Set([t.slice(0,7),add(t,31).slice(0,7)])].flatMap(m=>{const D=docsIn(m)||{};return Object.keys(D).filter(d=>d>=t&&d.startsWith(m)).flatMap(d=>Object.values(D[d]?.b||{}).filter(b=>b&&b.status==='booked'&&(b.staffId===sid||(b.items||[]).some(i=>i.sid===sid))&&(d>t||b.start+b.mins>n)).map(b=>({d,st:b.start,en:b.start+b.mins,c:b.name,s:names(b)})))}).sort((a,b)=>a.d===b.d?a.st-b.st:a.d<b.d?-1:1)};
+const kpi=(l)=>`<div class="kpi">${l.map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join('')}</div>`;
+const chips=(o,cur,a)=>`<div class="chips roll">${Object.entries(o).map(([k,v])=>`<button data-a="${a}" data-v="${k}" aria-pressed="${k===cur}">${v}</button>`).join('')}</div>`;
+const rangeBar=()=>chips(RANGES,S.st.r,'range')+(S.st.r==='custom'?`<div class="two" style="margin-top:16px"><label>From<input type="date" id="ra" value="${esc(span()[0])}" max="${today()}"></label><label>To<input type="date" id="rb" value="${esc(span()[1])}" max="${today()}"></label></div>`:'');
+function vStaff(){
+  const[a,b]=span(),t=today();
+  if(!ready_(a<t?a:t,add(t,31))){if(!main.querySelector('.pad'))main.innerHTML='<p class="pad">Loading staff records…</p>';if(!loadingR){loadingR=true;need(a<t?a:t,add(t,31)).catch(()=>{stale=true;hist={}}).finally(()=>{loadingR=false;if(S.tab==='staff'&&!stale)draw()})}if(!stale)return}
+  const y=main.scrollTop,e=own?S.st.emp&&who(S.st.emp):portal?.me;
+  if(!own&&!e){main.innerHTML=lobby();return}
+  main.innerHTML=warn()+`<div class="pad">${e?profile(e,a,b):`<div class="seg">${[['list','Employees'],['cmp','Compare'],['rep','Reports']].map(([k,v])=>`<button data-a="sv" data-v="${k}" aria-pressed="${S.st.v===k}">${v}</button>`).join('')}</div>${rangeBar()}${({list:cards,cmp:compare,rep:reports})[S.st.v](a,b)}`}</div>`;
+  main.scrollTop=y;
+}
+function cards(a,b){
+  const t=today(),T=recs(t,t),A=recs(a,b),l=[...staff,...crew.filter(s=>s.status==='Left'&&A.some(r=>r.sid===s.id))];
+  return`<div class="emps">${l.map(s=>{const x=stats(T.filter(r=>r.sid===s.id)),y=stats(A.filter(r=>r.sid===s.id)),at=att[t]?.[s.id];return`<button class="card emp" data-a="emp" data-v="${esc(s.id)}">${face(s)}<span class="grow"><b>${esc(s.name)}</b><small>${esc(s.role||'Designation not set')}</small><small class="tag">${esc(s.status==='Active'||!s.status?at||'Attendance not marked':s.status)}</small></span><span class="end"><b>${rs(S.st.r==='today'?x.rev:y.rev)}</b><small>${x.cust} customer${x.cust===1?'':'s'} today</small></span></button>`}).join('')}</div><button class="alt" style="margin-top:16px" data-a="ed" data-k="staff">Add employee</button>`;
+}
+function profile(s,a,b){
+  const l=recs(a,b,own?s.id:null),x=stats(l),up=upcoming(s.id),t=today(),by={};l.forEach(r=>(by[r.d]=by[r.d]||[]).push(r));
+  const T=stats(recs(t,t,own?s.id:null)),at=att[t]?.[s.id],pd=own?Object.keys(att).filter(d=>d>=a&&d<=b).reduce((n,d)=>n+({Present:1,'Half day':.5}[att[d][s.id]]||0),0):null;
+  const f=(k,v)=>v?`<div class="row"><span>${k}</span><span>${esc(v)}</span></div>`:'';
+  return`${own?'<button class="txt" data-a="emp" data-v="">‹ All employees</button>':''}<section class="card hero">${face(s,'lg')}<div class="grow"><h2>${esc(s.name)}</h2><p>${esc(s.role||'Designation not set')}</p><small>${esc(codeOf(s))}, ${esc(s.status||'Active')}</small></div></section>
+  ${own&&s.status!=='Left'?`<section class="card"><h2>Attendance today</h2><div class="chips">${ATT.map(k=>`<button data-a="att" data-v="${k}" aria-pressed="${at===k}">${k}</button>`).join('')}</div></section>`:''}
+  <div style="margin-top:16px">${rangeBar()}</div>
+  <section class="card"><h2>${esc(sayRange(a,b))}</h2>${kpi([['Customers served',x.cust],['Services completed',x.serv],['Revenue',rs(x.rev)],['Commission',rs(x.comm)],['Average service time',M.avg[1](x.avg)],['Returning customers',`${x.ret} (${x.keep}%)`],['Customer rating',M.rate[1](x.rate)],['Customers today',T.cust]])}${pd!=null&&a!==b?`<p class="mut">${pd} day${pd===1?'':'s'} present in this period</p>`:''}</section>
+  <section class="card"><h2>Upcoming appointments <span>${up.length}</span></h2>${up.slice(0,20).map(u=>`<div class="row"><span>${esc(u.c)}<small>${esc(u.s)}</small></span><span class="end">${tm(u.st)}<small>${u.d===t?'Today':esc(dayName(u.d))}</small></span></div>`).join('')||'<p>No upcoming appointments.</p>'}</section>
+  <section class="card"><h2>Customers served</h2>${Object.keys(by).sort().reverse().map(d=>`${a!==b?`<p class="day">${esc(dayName(d))}, ${stats(by[d]).cust} customer${stats(by[d]).cust===1?'':'s'}</p>`:''}${by[d].map(r=>`<div class="row"><span>${esc(r.c)}<small>${esc(r.s)}, ${r.m} min</small><small>${tm(r.st)} to ${tm(r.en)}</small></span><span class="end">${rs(r.a)}<small>${r.p}, earns ${rs(r.cm)}</small></span></div>`).join('')}`).join('')||'<p>No completed services in this period. They appear here when a bill is marked as paid.</p>'}</section>
+  <section class="card"><h2>Profile${own?`<button class="txt" data-a="ed" data-k="staff" data-v="${esc(s.id)}">Edit</button>`:''}</h2>${f('Employee ID',codeOf(s))+f('Gender',s.gender)+f('Specialization',s.spec)+f('Contact number',s.phone)+f('Joined',s.joined&&dayName(s.joined))+f('Working hours',s.from!=null?tm(s.from)+' to '+tm(s.to):'')+f('Salary',s.salary?rs(s.salary)+' a month':'')+f('Commission',num(s.comm)+'%')+f('Employment',s.status||'Active')}</section>
+  ${own?`<div class="two" style="margin-top:16px"><button class="alt" data-a="exp" data-v="pdf">Download PDF</button><button class="alt" data-a="exp" data-v="xlsx">Download Excel</button></div>`:''}`;
+}
+function compare(a,b){
+  const k=S.st.m,n=Math.round((dt(b)-dt(a))/864e5)+1,pa=add(a,-n),pb=add(a,-1),A=recs(a,b),P=ready_(pa,pb)?recs(pa,pb):(need(pa,pb).then(()=>S.tab==='staff'&&draw()).catch(()=>{}),null);
+  const l=crew.filter(s=>s.status!=='Left'||A.some(r=>r.sid===s.id)).map(s=>({s,v:stats(A.filter(r=>r.sid===s.id))[k],o:P?stats(P.filter(r=>r.sid===s.id))[k]:null})).sort((x,y)=>k==='avg'?(x.v||1e9)-(y.v||1e9):y.v-x.v),mx=Math.max(...l.map(x=>x.v),1);
+  return`<div style="margin-top:16px">${chips(Object.fromEntries(Object.entries(M).map(([k,v])=>[k,v[0]])),k,'metric')}</div><section class="card"><h2>${M[k][0]}</h2><p class="mut">${k==='avg'?'Fastest first. ':''}Change is against the ${n} day${n>1?'s':''} before. Tap a name for details.</p>${l.map((x,i)=>{const d=x.o!=null?r2(x.v-x.o):0;return`<button class="row rank" data-a="emp" data-v="${esc(x.s.id)}"><span class="pos">${x.v?i+1:'-'}</span>${face(x.s)}<span class="grow"><span class="lab"><span>${esc(x.s.name)}</span><b>${M[k][1](x.v)}</b></span><i class="meter"><i style="width:${x.v/mx*100}%"></i></i><small>${d?(d>0?'Up ':'Down ')+M[k][1](Math.abs(d)):x.o!=null?'No change':''}</small></span></button>`}).join('')}</section>`;
+}
+function reports(a,b){
+  const R=Object.entries(myDrive()?.reports||{}).filter(([,r])=>r.pdf||r.xlsx).sort((x,y)=>x[1].at<y[1].at?1:-1).slice(0,20);
+  return`<section class="card"><h2>Export</h2><p>${esc(sayRange(a,b))}</p><label style="margin-top:16px">Employee<select id="rep"><option value="">All employees together</option>${crew.map(s=>`<option value="${esc(s.id)}" ${S.st.rep===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label><div class="two" style="margin-top:16px"><button class="go" data-a="exp" data-v="pdf">PDF</button><button class="go" data-a="exp" data-v="xlsx">Excel</button></div></section>
+  <section class="card"><h2>Automatic reports</h2>${R.map(([k,r])=>`<div class="row"><span>${esc(r.name)}<small>${{d:'Daily',w:'Weekly',m:'Monthly'}[k[0]]}, every employee</small></span><span>${okUrl(r.pdf)?`<a class="txt" target="_blank" rel="noopener" href="${esc(r.pdf)}">PDF</a> `:''}${okUrl(r.xlsx)||okSheet(r.xlsx)?`<a class="txt" target="_blank" rel="noopener" href="${esc(r.xlsx)}">Excel</a>`:''}</span></div>`).join('')||`<p>${myDrive()?'Daily, weekly and monthly reports are saved to Google Drive the first time you open the app after each period ends.':'Connect Google Drive in the Videos tab to get automatic daily, weekly and monthly reports.'}</p>`}</section>`;
+}
+/* An employee who opens the shared link sees only this, until the owner adds their code to their profile. */
+const lobby=()=>`<div class="pad"><section class="card"><h2>Staff access</h2><p>${uidMe==='owner'?'Sign in to Claude to see your own customers and earnings.':'Send this code to the salon owner. Once they add it to your profile, your own customers, appointments and earnings will show here.'}</p>${uidMe==='owner'?'':`<label style="margin-top:16px">Your staff code<input readonly id="mycode" value="${esc(uidMe)}"></label><button class="go" style="margin-top:16px" data-a="copyCode">Copy code</button>`}</section></div>`;
+
+/* reports */
+function xlsx(sheets){
+  const X=s=>esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',M_=N+'spreadsheetml/2006/main',R=N+'officeDocument/2006/relationships',P=N+'package/2006/relationships',C='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const seen={},nm=sheets.map(s=>{let n=s.name.replace(/[\\\/?*\[\]:']/g,' ').trim().slice(0,26)||'Sheet';if(seen[low(n)])n+=' '+(++seen[low(n)]);else seen[low(n)]=1;return n}),cl=i=>i<26?String.fromCharCode(65+i):'A'+String.fromCharCode(39+i);
+  const F={'[Content_Types].xml':`${H}<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${C}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${C}styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${C}worksheet+xml"/>`).join('')}</Types>`,
+  '_rels/.rels':`${H}<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':`${H}<workbook xmlns="${M_}" xmlns:r="${R}"><sheets>${nm.map((n,i)=>`<sheet name="${X(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`,
+  'xl/_rels/workbook.xml.rels':`${H}<Relationships xmlns="${P}">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`,
+  'xl/styles.xml':`${H}<styleSheet xmlns="${M_}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`};
+  sheets.forEach((s,i)=>F[`xl/worksheets/sheet${i+1}.xml`]=`${H}<worksheet xmlns="${M_}"><cols>${(s.w||[]).map((w,k)=>`<col min="${k+1}" max="${k+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${s.rows.map((r,y)=>`<row r="${y+1}">${r.map((v,x)=>v===''||v==null?'':typeof v==='number'?`<c r="${cl(x)}${y+1}"><v>${v}</v></c>`:`<c r="${cl(x)}${y+1}" t="inlineStr"${(s.bold||[]).includes(y)?' s="1"':''}><is><t xml:space="preserve">${X(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`);
+  const te=new TextEncoder(),out=[],cd=[];let off=0;const le=(...a)=>{const b=[];a.forEach(([v,n])=>{for(let i=0;i<n;i++)b.push(v>>>(8*i)&255)});return new Uint8Array(b)},crc=b=>{let r=-1;for(const v of b){let c=(r^v)&255;for(let k=0;k<8;k++)c=c&1?c>>>1^0xEDB88320:c>>>1;r=r>>>8^c}return(r^-1)>>>0};
+  for(const k in F){const n=te.encode(k),d=te.encode(F[k]),m=[[20,2],[0x800,2],[0,2],[0,2],[0x5C21,2],[crc(d),4],[d.length,4],[d.length,4],[n.length,2],[0,2]];out.push(le([0x04034b50,4],...m),n,d);cd.push(le([0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[off,4]),n);off+=30+n.length+d.length}
+  const size=cd.reduce((a,x)=>a+x.length,0),q=Object.keys(F).length;return new Blob([...out,...cd,le([0x06054b50,4],[0,2],[0,2],[q,2],[q,2],[size,4],[off,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const COLS=['Date','Customer','Service','Start','Finish','Minutes','Amount','Payment','Commission'],line=r=>[r.d,r.c,r.s,tm(r.st),tm(r.en),r.m,r.a,r.p,r.cm],HEAD=['Employee','Customers','Services','Revenue','Commission','Avg minutes','Returning','Retention %','Rating'],sumRow=(n,x)=>[n,x.cust,x.serv,x.rev,x.comm,x.avg,x.ret,x.keep,x.rate||''];
+function book_(a,b,sid){
+  const A=recs(a,b),P=crew.filter(s=>sid?s.id===sid:s.status!=='Left'||A.some(r=>r.sid===s.id)),top=[[cfg.name],['Staff performance, '+sayRange(a,b)],[]];
+  const one=s=>{const l=A.filter(r=>r.sid===s.id),x=stats(l);return{s,l,x}};return{a,b,P:P.map(one),top,all:stats(A)};
+}
+const toXlsx=o=>xlsx([{name:'Summary',bold:[0,3],w:[24,12,12,12,12,12,12,12,10],rows:[...o.top,HEAD,...o.P.map(p=>sumRow(p.s.name,p.x))]},...o.P.map(p=>({name:p.s.name,bold:[0,4],w:[12,24,24,12,12,10,12,10,12],rows:[[p.s.name],[[codeOf(p.s),p.s.role].filter(Boolean).join(', ')],[sayRange(o.a,o.b)],[],COLS,...p.l.map(line)]}))]);
+/* Pages are drawn as pictures so that names in any script print correctly. */
+async function toPdf(o,q=.85,W=1000){
+  try{await document.fonts.ready}catch{}
+  const Hh=1414,K=W/1000,pages=[];let c,x,y;const F=(s,w=400)=>x.font=`${w} ${s}px Montserrat,system-ui,sans-serif`,put=(t,X,Y,mw,al='left')=>{x.textAlign=al;t=String(t);while(mw&&x.measureText(t).width>mw&&t.length>2)t=t.slice(0,-2)+'…';x.fillText(t,X,Y)};
+  const page=()=>{c=document.createElement('canvas');c.width=W;c.height=Math.round(Hh*K);x=c.getContext('2d');x.scale(K,K);x.fillStyle='#fff';x.fillRect(0,0,1000,Hh);x.fillStyle='#0b0a08';x.fillRect(0,0,1000,96);x.fillStyle='#dfcaa6';F(28,800);put(cfg.name,56,58,560);x.fillStyle='#fff';F(17);put(sayRange(o.a,o.b),944,56,380,'right');x.fillStyle='#16130c';y=152;pages.push(c)};
+  const row=(v,ws,o_={})=>{let X=56;F(o_.b?15:16,o_.b?700:400);v.forEach((t,i)=>{const r=o_.r?.includes(i);put(t,r?X+ws[i]-12:X,y,ws[i]-12,r?'right':'left');X+=ws[i]});x.fillStyle=o_.b?'#b3925f':'#ddd8c8';x.fillRect(56,y+12,888,o_.b?2:1);x.fillStyle='#16130c';y+=36},cash=n=>rs(n);
+  if(o.P.length>1){page();F(34,800);put('Staff performance',56,y);y+=56;const w=[212,100,92,112,112,76,92,92];row(['Employee','Customers','Services','Revenue','Commission','Minutes','Retention','Rating'],w,{b:1,r:[1,2,3,4,5,6,7]});for(const p of[...o.P].sort((a,b)=>b.x.rev-a.x.rev)){if(y>1340)page();row([p.s.name,p.x.cust,p.x.serv,cash(p.x.rev),cash(p.x.comm),p.x.avg||'-',p.x.keep+'%',p.x.rate||'-'],w,{r:[1,2,3,4,5,6,7]})}row(['Total',o.all.cust,o.all.serv,cash(o.all.rev),cash(o.all.comm),o.all.avg||'-',o.all.keep+'%',o.all.rate||'-'],w,{b:1,r:[1,2,3,4,5,6,7]})}
+  for(const p of o.P){if(o.P.length>1&&!p.l.length)continue;page();F(34,800);put(p.s.name,56,y,880);y+=32;F(17);put([codeOf(p.s),p.s.role].filter(Boolean).join(', '),56,y);y+=48;[['Customers',p.x.cust],['Services',p.x.serv],['Revenue',cash(p.x.rev)],['Commission',cash(p.x.comm)],['Avg time',M.avg[1](p.x.avg)],['Rating',M.rate[1](p.x.rate)]].forEach(([k,v],i)=>{F(24,800);put(v,56+i*150,y,140);F(14);put(k,56+i*150,y+24)});y+=80;
+    const w=[104,164,164,84,84,56,100,132],h=()=>row(['Date','Customer','Service','Start','Finish','Min','Amount','Commission'],w,{b:1,r:[5,6,7]});h();for(const r of p.l){if(y>1370){page();h()}row([r.d,r.c,r.s,tm(r.st),tm(r.en),r.m,cash(r.a),cash(r.cm)],w,{r:[5,6,7]})}if(!p.l.length){F(16);put('No completed services in this period.',56,y+8)}}
+  const te=new TextEncoder(),out=[],pos=[];let n=0;const w_=s=>{const b=typeof s==='string'?te.encode(s):s;out.push(b);n+=b.length},ob=(i,s)=>{pos[i]=n;w_(`${i} 0 obj\n${s}`)};
+  w_('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');ob(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>\nendobj\n`);
+  for(let i=0;i<pages.length;i++){const g=pages[i],b=new Uint8Array(await(await new Promise(r=>g.toBlob(r,'image/jpeg',q))).arrayBuffer()),k=3+i*3,cs='q 595 0 0 841.3 0 0 cm /I Do Q';ob(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>\nendobj\n`);ob(k+1,`<</Type/XObject/Subtype/Image/Width ${g.width}/Height ${g.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>\nstream\n`);w_(b);w_('\nendstream\nendobj\n');ob(k+2,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream\nendobj\n`)}
+  const at=n,N=3+pages.length*3;w_(`xref\n0 ${N}\n0000000000 65535 f \n${Array.from({length:N-1},(_,i)=>String(pos[i+1]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);return new Blob(out,{type:'application/pdf'});
+}
+const fileName=(o,x)=>`${o.P.length===1?o.P[0].s.name.replace(/[^\p{L}\p{M}\d ]/gu,''):'All staff'} ${o.a===o.b?o.a:o.a+' to '+o.b}.${x}`;
+let repBusy=false;
+async function autoReports(){
+  if(repBusy||!own||!loaded||!crew.length||!myDrive()?.root)return;repBusy=true;
+  try{
+    const t=today(),mon=add(t,-((dt(t).getDay()+6)%7)),lm=span('last'),want=[['d:'+add(t,-1),add(t,-1),add(t,-1)],['d:'+add(t,-2),add(t,-2),add(t,-2)],['d:'+add(t,-3),add(t,-3),add(t,-3)],['w:'+add(mon,-7),add(mon,-7),add(mon,-1)],['m:'+lm[0],...lm]].filter(w=>!myDrive().reports?.[w[0]]);
+    let dir=null;for(const[k,a,b]of want){await need(a,b);const o=book_(a,b);if(!o.all.serv)continue;if(!dir){if(!(await db.doc('config/replock').acquire({holder:me_,ttlMs:120000})).acquired)break;dir=(await folder('Staff reports',myDrive().root)).id}
+      const r={name:sayRange(a,b),at:new Date().toISOString(),pdf:'',xlsx:''};let p,q=[[.85,1000],[.7,860],[.55,700],[.45,560]];for(const z of q){p=await toPdf(o,...z);if(p.size<=DRIVE_MAX)break}
+      for(const[x,f]of[['pdf',p],['xlsx',toXlsx(o)]])if(f.size<=DRIVE_MAX){const g=await gd('create_file',{title:({d:'Daily ',w:'Weekly ',m:'Monthly '})[k[0]]+fileName(o,x),parentId:dir,contentMimeType:f.type,disableConversionToGoogleType:true,base64Content:await b64(f)});r[x]=okUrl(g?.viewUrl)||okSheet(g?.viewUrl)}
+      await db.doc('drives/'+uidMe).update({reports:{[k]:r}});
+    }
+  }catch(e){}repBusy=false;
+}
+/* Each employee with a code gets a private copy of their own records; the database lets only them and the owner read it. */
+const okCode=c=>/^[\w.~:@+-]{4,120}$/.test(c||'')&&!/^\.+$/.test(c),sent={};let pushT;
+const later=()=>{clearTimeout(pushT);pushT=setTimeout(pushPortal,5000)};
+async function pushPortal(){
+  if(!own||!db||!loaded)return;const tm_=today().slice(0,7);
+  for(const s of crew.filter(s=>okCode(s.access)&&s.status!=='Left'))try{
+    const{access,id,...me}=s,docs={['portal/'+access]:{me,salon:cfg.name,up:upcoming(id).slice(0,60)}};
+    for(const m of new Set([tm_,month,...Object.keys(hist)]))if(docsIn(m))docs[`portal/${access}/months/${m}`]={r:recs(m+'-01',m+'-31',id).map(({k,sid,sn,...r})=>({...r,k:print_([k])}))};
+    for(const[p,d]of Object.entries(docs)){const j=JSON.stringify(d);if(sent[p]!==j){await db.doc(p).set(JSON.parse(j));sent[p]=j}}
+  }catch(e){}
+}
+async function revoke(code){if(!okCode(code))return;const q=await db.collection(`portal/${code}/months`).get();for(const d of q.docs)await db.doc(`portal/${code}/months/${d.id}`).delete();await db.doc('portal/'+code).delete();for(const k in sent)if(k.startsWith('portal/'+code))delete sent[k]}
+function startPortal(){
+  S.tab='staff';S.st.emp=null;document.querySelector('nav').hidden=true;$('fab').hidden=true;loaded=true;draw();if(uidMe==='owner')return;
+  db.doc('portal/'+uidMe).onSnapshot(s=>{portal=s.exists?s.data():null;hist={};if(portal?.salon)cfg.name=portal.salon;draw()},bad);
+}
+/* employee form */
+const ROLES=['Hairstylist','Barber','Beautician','Makeup artist','Therapist','Nail artist','Receptionist','Trainer'];
+const hrs_=v=>`<option value="">Not set</option>`+Array.from({length:49},(_,i)=>i*30).map(m=>`<option value="${m}" ${String(m)===String(v)?'selected':''}>${m===1440?'Midnight':tm(m)}</option>`).join(''),opt=(l,v)=>l.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
+const empForm=f=>hd(f.id?'Edit employee':'Add employee')+`<div class="hero">${face(f,'lg')}<button type="button" class="alt" data-a="photo">${f.photo?'Change photo':'Add photo'}</button></div>
+  <label>Name<input id="name" autocomplete="off" value="${esc(f.name)}"></label><div class="two"><label>Employee ID<input id="code" autocomplete="off" value="${esc(f.code)}"></label><label>Gender<select id="gender"><option value="">Not set</option>${opt(['Female','Male','Other'],f.gender)}</select></label></div>
+  <label>Designation<input id="role" list="roles" autocomplete="off" value="${esc(f.role)}"><datalist id="roles">${ROLES.map(r=>`<option value="${r}">`).join('')}</datalist></label><label>Specialization<input id="spec" autocomplete="off" placeholder="Such as bridal makeup or fades" value="${esc(f.spec)}"></label>
+  <div class="two"><label>Contact number<input id="phone" inputmode="tel" autocomplete="off" value="${esc(f.phone)}"></label><label>Joining date<input id="joined" type="date" value="${esc(f.joined)}"></label></div><div class="two"><label>Works from<select id="from">${hrs_(f.from)}</select></label><label>Works to<select id="to">${hrs_(f.to)}</select></label></div>
+  <div class="two"><label>Salary a month in ₹<input id="salary" inputmode="numeric" autocomplete="off" value="${esc(f.salary)}"></label><label>Commission %<input id="comm" inputmode="decimal" autocomplete="off" value="${esc(f.comm)}"></label></div><label>Employment<select id="status">${opt(['Active','On leave','Left'],f.status)}</select></label>
+  <label>Staff access code<input id="access" autocomplete="off" autocapitalize="off" placeholder="Paste the code this employee sends you" value="${esc(f.access)}"></label>${er()}<button class="go">Save employee</button>`;
+async function saveEmp(f){
+  const nm=f.name.trim(),ph=phone(f.phone),sal=f.salary===''?0:+norm(f.salary),co=f.comm===''?0:+norm(f.comm),ac=f.access.trim();
+  if(!nm)return fail('Enter the employee’s name.');if(crew.some(s=>s.id!==f.id&&s.status!=='Left'&&low(s.name)===low(nm)))return fail('Another employee has this name. Add a surname or initial.');if(ph&&!okPh(ph))return fail('Enter a 10 digit contact number, or leave it empty.');
+  if(!(sal>=0))return fail('Salary must be a number.');if(!(co>=0&&co<=100))return fail('Commission must be from 0 to 100.');if((f.from==='')!==(f.to===''))return fail('Set both working hours, or neither.');if(f.from!==''&&+f.to<=+f.from)return fail('Works to must be later than works from.');
+  if(ac&&!okCode(ac))return fail('That access code does not look right. Ask the employee to copy it again.');if(ac&&crew.some(s=>s.id!==f.id&&s.access===ac))return fail('Another employee already uses this access code.');
+  const old=who(f.id),id=f.id||uid(),order=old?num(old.order):Math.max(0,...crew.map(x=>num(x.order)))+1;
+  await db.doc('staff/'+id).set({name:nm,order,code:f.code.trim()||'EMP-'+p2(order),gender:f.gender,role:f.role.trim(),spec:f.spec.trim(),phone:ph,joined:f.joined||'',from:f.from===''?null:+f.from,to:f.to===''?null:+f.to,salary:sal,comm:co,status:f.status||'Active',access:ac,photo:okId(f.photo)});
+  if(old?.access&&(old.access!==ac||f.status==='Left'))await revoke(old.access);show(null);toast('Employee saved');later();
+}
+Object.assign(save,{emp:saveEmp});
+Object.assign(act,{
+  sv(e){S.st.v=e.dataset.v;main.scrollTop=0;draw()},range(e){S.st.r=e.dataset.v;draw()},metric(e){S.st.m=e.dataset.v;draw()},emp(e){S.st.emp=e.dataset.v||null;main.scrollTop=0;draw()},
+  att(e){const id=S.st.emp,d=today(),v=att[d]?.[id]===e.dataset.v?'':e.dataset.v;run(async()=>{const r=db.doc('att/'+d);try{await r.update({s:{[id]:v}})}catch(x){if(x.code!=='invalid_argument')throw x;await r.set({date:d,s:{[id]:v}})}att[d]={...att[d],[id]:v};draw();touch('Attendance');toast(v?'Attendance saved':'Attendance cleared')})},
+  exp(e){const x=e.dataset.v,[a,b]=span(),sid=S.st.emp||S.st.rep||'';run(async()=>{const d=await window.claude.use('downloads');if(!d)return toast('Downloads do not work in this view. Open the app inside Claude.');const o=book_(a,b,sid);if(!o.P.length)return toast('Nothing to export.');try{await d.save({filename:fileName(o,x),data:x==='pdf'?await toPdf(o):toXlsx(o)})}catch(z){if(z?.code!=='declined')toast('The report could not be saved. Try again.')}})},
+  photo(){$('pic').click()},rate(e){const v=+e.dataset.v;S.sheet.rating=S.sheet.rating===v?0:v;sheet()},
+  copyCode(){navigator.clipboard.writeText(uidMe).then(()=>toast('Code copied')).catch(()=>{$('mycode').select();toast('Press and hold the code to copy it')})}
+});
+main.addEventListener('change',e=>{const i=e.target.id;if((i==='ra'||i==='rb')&&e.target.value){const[a,b]=span();S.st.a=i==='ra'?e.target.value:a;S.st.b=i==='rb'?e.target.value:b;draw()}if(i==='rep')S.st.rep=e.target.value});
+$('pic').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||S.sheet?.k!=='emp'&&S.sheet?.k!=='cfg')return;run(async()=>{const as=await window.claude.use('assets');if(!as)return fail('Photos can only be added by the owner.');let b;try{b=await photo(f,600,3e5)}catch(x){return fail(x.say||'This photo could not be read.')}const r=await as.upload(b,{type:'image/jpeg'});if(S.sheet){S.sheet[S.sheet.k==='cfg'?'logo':'photo']=r.id;sheet()}})});
+/* ---------- billing and receipts ----------
+   A bill made here is a finished visit, saved with the bookings, so earnings, clients, staff and the sheet all count it once.
+   direct = made in Billing without a booking: it takes no time slot on the board. */
+const BILLS='Billing',RC={},IG='@nityassalonofficial';
+const doneOn=d=>list(d).filter(b=>b.status==='done'),billFile=b=>`Bill ${b.no||b.id} ${b.name.replace(/[^\p{L}\p{M}\d ]/gu,'').trim()}`.trim();
+const nextNo=d=>{const p=d.replaceAll('-','')+'-',n=Math.max(0,...Object.values((inMonth(d)?days:{...days})[d]?.b||{}).map(b=>b?.no?.startsWith(p)?+b.no.slice(p.length)||0:0));return p+p2(n+1)};
+const bMark=b=>print_([cfg.name,cfg.tel||'',b.no||'',b.name,b.phone||'',b.date,...b.items.flatMap(i=>[i.name,num(i.price)]),num(b.discount),num(b.total),b.method]);
+function vBill(){
+  const D=Object.keys(days).filter(inMonth).sort().reverse(),open=list(today()).filter(b=>b.status==='booked'),all=D.flatMap(doneOn);
+  main.innerHTML=warn()+`<div class="pad"><button class="go" data-a="nbill">New bill</button>
+  ${open.length?`<section class="card"><h2>Booked today, not billed</h2>${open.map(b=>`<button class="row" data-a="billNow" data-v="${esc(b.id)}"><span class="grow" style="font-weight:400">${esc(b.name)}<small>${tm(b.start)}, ${esc(names(b))}</small></span><span class="txt">${rs(sub(b))}</span></button>`).join('')}</section>`:''}
+  ${D.filter(d=>doneOn(d).length).map(d=>{const l=doneOn(d).sort((a,b)=>String(b.no||'').localeCompare(String(a.no||'')));return`<section class="card"><h2>${d===today()?'Today':esc(dayName(d))}<span>${rs(l.reduce((t,b)=>t+paid(b),0))}</span></h2>${l.map(b=>`<button class="row" data-a="rcpt" data-d="${d}" data-v="${esc(b.id)}"><span class="grow" style="font-weight:400">${esc(b.name)}<small>${esc(names(b))}</small><small>Bill ${esc(b.no||'')}, ${esc(b.method)}</small></span><span class="end">${rs(b.total)}<small>${okUrl(b.rc)?'In Drive':'Receipt'}</small></span></button>`).join('')}</section>`}).join('')||'<section class="card"><p>No bills this month yet. Tap New bill, add the client and services, and the receipt is ready to share.</p></section>'}</div>`;
+  if(!all.length)return;
+}
+const lines=f=>f.lines.reduce((t,l)=>t+num(l.price),0),due=f=>Math.max(0,lines(f)-num(f.discount));
+const crewOpts=v=>crew.filter(s=>s.status!=='Left'||s.id===v).map(s=>`<option value="${esc(s.id)}" ${s.id===v?'selected':''}>${esc(s.name)}</option>`).join('');
+const billForm=f=>hd(f.id?'Correct bill':'New bill')+`<label>Client name<input id="name" autocomplete="off" value="${esc(f.name)}"></label><label>Mobile number<input id="phone" inputmode="tel" autocomplete="off" placeholder="10 digits, optional" value="${esc(f.phone)}"></label>
+  <div class="lb">Tap the services taken<div class="chips">${services.map(s=>`<button type="button" data-a="addLine" data-v="${esc(s.id)}" aria-pressed="${f.lines.some(l=>l.id===s.id)}">${esc(s.name)}</button>`).join('')}<button type="button" data-a="addLine" data-v="">+ Other</button></div></div>
+  ${f.lines.length?`<div class="bl">${f.lines.map((l,n)=>`<div class="line">${l.own?`<input id="ln${n}" placeholder="Service name" autocomplete="off" aria-label="Service name" value="${esc(l.name)}">`:`<b>${esc(l.name)}</b>`}<span class="amt"><i>₹</i><input id="lp${n}" inputmode="numeric" autocomplete="off" aria-label="Price of ${esc(l.name||'service')}" value="${esc(l.price)}"></span><select id="lw${n}" aria-label="Done by">${crewOpts(l.sid)}</select><button type="button" class="txt bad" data-a="dropLine" data-v="${n}">Remove</button></div>`).join('')}</div>`:''}
+  <label>Discount in ₹<input id="discount" inputmode="numeric" autocomplete="off" value="${esc(f.discount)}"></label><div class="lb">Paid by<div class="chips">${['Cash','UPI','Card'].map(m=>`<button type="button" data-a="meth" data-v="${m}" aria-pressed="${f.method===m}">${m}</button>`).join('')}</div></div>
+  <p class="tot"><span>Total</span><span id="due">${rs(due(f))}</span></p>${er()}<button class="go">${f.id?'Save bill':'Make receipt'}</button>`;
+async function saveBill(f){
+  const nm=f.name.trim(),ph=phone(f.phone),disc=f.discount===''?0:+norm(f.discount);
+  if(!nm)return fail('Enter the client’s name.');if(ph&&!okPh(ph))return fail('Enter a 10 digit mobile number, or leave it empty.');if(!f.lines.length)return fail('Tap at least one service.');
+  for(const l of f.lines){if(!l.name.trim())return fail('Enter a name for the other service.');if(String(l.price).trim()===''||!(+norm(l.price)>=0))return fail('Enter the price of '+l.name+'.')}
+  if(new Set(f.lines.map(l=>low(l.name))).size<f.lines.length)return fail('The same service is on the bill twice. Change one price or name instead.');
+  const items=f.lines.map(l=>{const o={id:l.id,name:l.name.trim().replaceAll(',',' '),price:+norm(l.price),mins:num(l.mins)||30,sid:l.sid};if(l.cr!=null&&l.was===l.sid)o.cr=l.cr;return o}),g=items.reduce((t,i)=>t+i.price,0);
+  if(!(disc>=0)||disc>g)return fail('Discount must be between ₹0 and '+rs(g)+'.');if(!f.method)return fail('Choose how the client paid.');
+  const date=f.date||today(),old=f.id?(await dayOf(date))[f.id]:null;await dayOf(date);
+  let c=cOf('',ph,nm);if(ph&&!c){c={id:uid(),name:nm,phone:ph,note:'',v:{}};await db.doc('clients/'+c.id).set({name:nm,phone:ph,note:'',v:{}});clients.push(c)}
+  const id=f.id||uid(),mins=items.reduce((t,i)=>t+i.mins,0),end=old?old.done??old.start+old.mins:Math.max(nowM(),1),start=old?old.start:Math.max(0,end-mins),p=who(items[0].sid),dur=Math.max(1,end-start);
+  const b=finish({...(old||{direct:true,note:''}),name:nm,phone:ph,clientId:c?c.id:null,staffId:items[0].sid,staffName:p?.name||'',items,start,mins:old?old.mins:Math.max(dur,1),status:'done'},{discount:disc,method:f.method,done:end,rating:old?.rating,sids:items.map(i=>i.sid)});
+  if(!b.no)b.no=nextNo(date);await put(date,id,b);
+  if(old?.clientId&&old.clientId!==b.clientId&&clients.some(c=>c.id===old.clientId))await db.doc('clients/'+old.clientId).update({v:{[id]:null}});
+  if(c)await db.doc('clients/'+c.id).update({v:{[id]:visit(b,date)}});
+  S.tab='bill';go(date);show({k:'rcpt',id,date});toast('Bill saved');
+}
+/* A client saved without a number is matched by name when there is just one such client. Visit number = earlier visit days + this one. */
+const cOf=(id,ph,nm)=>{if(id){const c=clients.find(c=>c.id===id);if(c)return c}if(ph)return clients.find(c=>c.phone===ph);const l=clients.filter(c=>!c.phone&&low(c.name)===low(nm));return l.length===1?l[0]:undefined};
+const visitNo=b=>{const c=cOf(b.clientId,b.phone,b.name);return c?new Set([...Object.values(c.v||{}),...Object.values(c.past||{})].filter(x=>x&&x.d<b.date).map(x=>x.d)).size+1:0},rk=b=>bMark(b)+'|'+visitNo(b);
+/* The receipt is drawn as a picture, so it looks the same on every phone and in WhatsApp. */
+async function receipt(b){
+  const mk=rk(b),vn=visitNo(b);if(RC[mk])return RC[mk];
+  try{const t='₹0123456789 '+cfg.name+b.name+b.items.map(i=>i.name).join('');await Promise.all(["600 60px 'Bodoni Moda'","500 60px 'Bodoni Moda'",'400 30px Jost','500 30px Jost',"400 90px 'Great Vibes'"].map(f=>document.fonts.load(f,t)))}catch{}
+  const logo=new Image();logo.src=$('logo').src;try{await logo.decode()}catch{}
+  const W=1080,P=88,draw=(x,H)=>{
+    const F=(s,w=400,c='#1c1712')=>{x.font=w>=700?`600 ${s*1.1}px 'Bodoni Moda',Georgia,serif`:`${w} ${s*1.1}px Jost,system-ui,sans-serif`;x.fillStyle=c},T=(t,X,y,al='left')=>{x.textAlign=al;x.fillText(t,X,y)},wrap=(t,w)=>{const o=[''];for(const k of String(t).split(/\s+/)){const n=(o[o.length-1]+' '+k).trim();if(x.measureText(n).width<=w||!o[o.length-1])o[o.length-1]=n;else o.push(k)}return o.map(l=>{while(x.measureText(l).width>w&&l.length>2)l=l.slice(0,-2)+'…';return l})};
+    const rule=(y,d)=>{x.strokeStyle='#c9b48c';x.lineWidth=2;x.setLineDash(d?[10,10]:[]);x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();x.setLineDash([])};
+    let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#c9a870');g.addColorStop(.22,'#f3e4c4');g.addColorStop(.42,'#d9bd8a');g.addColorStop(.7,'#ecd9b3');g.addColorStop(1,'#bf9c62');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.shadowColor='rgba(70,48,14,.35)';x.shadowBlur=36;x.shadowOffsetY=10;x.fillStyle='#fffcf6';x.beginPath();x.moveTo(40,452);x.lineTo(W-40,452);x.lineTo(W-40,H-64);for(let i=0;i<25;i++)x.lineTo(W-40-(i+.5)*40,H-(i%1?64:40)),x.lineTo(W-40-(i+1)*40,H-64);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(W/2,132,104,0,7);x.fill();x.restore();
+    x.save();x.beginPath();x.arc(W/2,132,96,0,7);x.clip();x.imageSmoothingQuality='high';try{x.drawImage(logo,W/2-96,36,192,192)}catch{}x.restore();x.strokeStyle='#a87c31';x.lineWidth=2;x.beginPath();x.arc(W/2,132,103,0,7);x.stroke();
+    let s=60;F(s,800,'#17110a');while(x.measureText(cfg.name).width>W-120&&s>28)F(s-=2,800,'#17110a');T(cfg.name,W/2,306,'center');F(29,500,'#3d2f18');T([cfg.tel,IG].filter(Boolean).join('    '),W/2,356,'center');const hr=m=>tm(m).replace(':00','');T(`${hr(cfg.open)} to ${hr(cfg.close)} (Appointment only)`,W/2,404,'center');
+    /* one ticked circle for each visit, on the right of the client's name; past 40 the last circle says how many more */
+    const ticks=(n,a,z)=>{if(!n)return;const c=n<=10?5:n<=21?7:10,m=Math.min(n,c*4),R=Math.ceil(m/c),gap=n<=10?16:10,d=Math.min(60,(420-gap*(c-1))/c,(z-a-44-gap*(R-1))/R),top=(a+z-R*d-(R-1)*gap)/2;
+      for(let k=0;k<m;k++){const row=Math.floor(k/c),X=W-P-(Math.min(c,m)-k%c)*(d+gap)+gap+d/2,Y=top+row*(d+gap)+d/2,g=x.createLinearGradient(X-d/2,Y-d/2,X+d/2,Y+d/2);g.addColorStop(0,'#ecd6a8');g.addColorStop(1,'#b88f4e');x.fillStyle=g;x.beginPath();x.arc(X,Y,d/2,0,7);x.fill();
+        if(k===m-1&&n>m){F(d*.38,500,'#17110a');T('+'+(n-m+1),X,Y+d*.15,'center');continue}
+        x.strokeStyle='#17110a';x.lineWidth=d*.09;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(X-d*.2,Y+d*.02);x.lineTo(X-d*.05,Y+d*.17);x.lineTo(X+d*.22,Y-d*.15);x.stroke();x.lineCap='butt';x.lineJoin='miter'}};
+    let y=532;F(48,800);T('Receipt',P,y);F(28);T('Bill '+(b.no||''),W-P,y-4,'right');y+=48;F(28,400,'#6d6253');T(dayName(b.date)+', '+tm(b.done??b.start+b.mins),P,y);y+=40;rule(y);y+=64;
+    const y0=y-64;F(28,400,'#6d6253');T('Client',P,y);y+=52;F(38,700);for(const l of wrap(b.name,W-2*P-(vn?470:0))){T(l,P,y);y+=46}if(b.phone){F(28,400,'#6d6253');T(b.phone,P,y);y+=36}y+=12;ticks(vn,y0,y);rule(y);y+=64;
+    F(28,500,'#6d6253');T('Service',P,y);T('Amount',W-P,y,'right');y+=56;for(const i of b.items){F(34);const l=wrap(i.name,W-2*P-240);l.forEach((t,n)=>{T(t,P,y+n*42)});F(34,700);T(rs(i.price),W-P,y,'right');y+=l.length*42+18}
+    y+=4;rule(y,1);y+=56;if(num(b.discount)){F(32);T('Subtotal',P,y);T(rs(sub(b)),W-P,y,'right');y+=48;T('Discount',P,y);T('- '+rs(b.discount),W-P,y,'right');y+=56}
+    F(46,800);T('Total paid',P,y+8);T(rs(b.total),W-P,y+8,'right');y+=56;F(28,400,'#6d6253');T('Paid by '+b.method,P,y+4);y+=52;rule(y);y+=72;x.font="400 68px 'Great Vibes',cursive";x.fillStyle='#8d6c35';T('Thank you, visit again',W/2,y+8,'center');F(24,400,'#6d6253');T('* On every 10th visit, you will get a head massage for free',W/2,y+68,'center');return y+180;
+  };
+  let c=document.createElement('canvas');c.width=W;c.height=4000;const H=Math.ceil(draw(c.getContext('2d'),4000));c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'),H);
+  const url=c.toDataURL('image/jpeg',.92),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));return RC[mk]={url,blob};
+}
+const rcSheet=f=>{const b=list(f.date).find(b=>b.id===f.id);if(!b||b.status!=='done')return'';const r=RC[rk(b)];if(!r)receipt(b).then(()=>{if(S.sheet===f)sheet()});
+  return hd('Receipt')+(r?`<img class="rcimg" alt="Receipt for ${esc(b.name)}, ${rs(b.total)}" src="${r.url}">`:'<p>Making the receipt…</p>')+`${er()}<button type="button" class="go" data-a="shareRc" ${r?'':'disabled'}>Share receipt</button><p class="mut" style="padding:0">Choose WhatsApp in the share menu. If no menu opens, press and hold the receipt, then tap Share.</p>
+  ${b.phone?`<a class="alt" target="_blank" rel="noopener" href="${esc('https://wa.me/91'+b.phone)}">Open ${esc(b.name)}’s WhatsApp chat</a>`:''}${okUrl(b.rc)?`<a class="alt" target="_blank" rel="noopener" href="${esc(b.rc)}">Open in Drive</a>`:''}<button type="button" class="alt" data-a="fixBill">Correct this bill</button>`};
+/* Every paid bill's receipt is kept in Drive > Salon AI App > Billing. A corrected bill gets a new file; the first one stays. */
+let rcBusy=false,rcT;const rcSoon=()=>{clearTimeout(rcT);rcT=setTimeout(keepReceipts,4000)};
+async function keepReceipts(){
+  if(rcBusy||!own||!db||!loaded||!myDrive()?.root)return;const l=Object.keys(days).filter(d=>inMonth(d)&&d>=add(today(),-7)).flatMap(doneOn).filter(b=>b.rcf!==bMark(b)||!b.no);if(!l.length)return;rcBusy=true;
+  try{
+    if(!(await db.doc('config/billlock').acquire({holder:me_,ttlMs:90000})).acquired){rcBusy=false;return}
+    let dir=myDrive().billing;if(!dir){dir=(await folder(BILLS,myDrive().root)).id;await db.doc('drives/'+uidMe).update({billing:dir})}
+    for(let b of l.slice(0,20)){const now=list(b.date).find(x=>x.id===b.id);if(!now||now.status!=='done')continue;b=now;if(!b.no){const no=nextNo(b.date);await db.doc('days/'+b.date).update({b:{[b.id]:{no}}});b={...b,no}}
+      const mk=bMark(b);if(b.rcf===mk)continue;const r=await receipt(b),f=await gd('create_file',{title:billFile(b)+(b.rcf?' corrected':'')+'.jpg',parentId:dir,contentMimeType:'image/jpeg',disableConversionToGoogleType:true,base64Content:await b64(r.blob)});
+      if(f?.id)await db.doc('days/'+b.date).update({b:{[b.id]:{rc:okUrl(f.viewUrl)||'https://drive.google.com/file/d/'+encodeURIComponent(f.id)+'/view',rcf:mk}}})}
+  }catch(e){}
+  rcBusy=false;if(S.sheet?.k==='rcpt')sheet();
+}
+Object.assign(save,{nb:saveBill,async pin(f){if(f.p1!==f.p2)return fail('The two new PINs are not the same.');try{await SALON.changePin(f.old,f.p1)}catch(e){return fail(e.say||'That did not work. Try again.')}show(null);toast('PIN changed')}});Object.assign(act,{pin(){show({k:'pin'})},signOut(){SALON.signOut()}});
+Object.assign(act,{
+  nbill(){if(!staff.length)return toast('Add an employee in the Staff tab first.');show({k:'nb',id:null,date:null,name:'',phone:'',lines:[],discount:'',method:''})},
+  addLine(e){const f=S.sheet,id=e.dataset.v,i=f.lines.findIndex(l=>l.id===id&&id),sid=f.lines.at(-1)?.sid||staff[0].id;if(i>=0)f.lines.splice(i,1);else{const s=services.find(s=>s.id===id);f.lines.push(s?{id,name:s.name,price:String(num(s.price)),mins:num(s.mins),sid}:{id:'x'+uid(),own:1,name:'',price:'',mins:30,sid})}f.err='';sheet();if(!id)$('ln'+(f.lines.length-1))?.focus()},
+  dropLine(e){S.sheet.lines.splice(+e.dataset.v,1);sheet()},billNow(e){show({k:'open',id:e.dataset.v,date:today()});act.bill()},
+  rcpt(e){show({k:'rcpt',id:e.dataset.v||S.sheet.id,date:e.dataset.d||S.sheet.date})},
+  fixBill(){const{id,date}=S.sheet,b=list(date).find(b=>b.id===id);show({k:'nb',id,date,name:b.name,phone:b.phone||'',discount:num(b.discount)?String(b.discount):'',method:b.method,lines:b.items.map(i=>({id:i.id,own:services.some(s=>s.id===i.id)?0:1,name:i.name,price:String(num(i.price)),mins:num(i.mins),sid:i.sid||b.staffId,was:i.sid||b.staffId,cr:i.cr}))})},
+  async shareRc(){
+    const{id,date}=S.sheet,b=list(date).find(b=>b.id===id),r=RC[rk(b)];if(!r)return;const filename=billFile(b)+'.jpg',file=new File([r.blob],filename,{type:'image/jpeg'});
+    try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e?.name==='AbortError')return}
+    try{const d=await window.claude.use('downloads');if(!d)throw 0;await d.save({filename,data:r.blob})}catch(e){if(e?.code!=='declined')fail('Sharing is blocked in this view. Press and hold the receipt, then tap Share.')}
+  }
+});
+Object.assign(act,mediaAct,{sheetNow(){Object.keys(TABS).forEach(t=>dirty.add(t));sheetNote="Updating";draw();syncSheet()}});
+/* ---------- visit patterns and reminders ----------
+   For each client and service: the days between visits, newest gaps counting most, give the usual gap; last visit + gap = next visit.
+   Gaps under 4 days are touch-ups and one far longer than usual is a skipped month, so both are left out. A gap typed by the owner always wins.
+   The reminder is due the day before. config/due holds the list a morning task reads to notify the owner's phone. */
+const key=s=>String(s).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,40)||'x',gapOf=(a,b)=>Math.round((dt(b)-dt(a))/864e5),shortD=d=>dt(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),dys=n=>n+' day'+(n===1?'':'s');
+let ahead={},fcfg={lang:'hinglish'},dueT,dueSig='',dueSeen=false;
+function patterns(c){
+  const m={},put=(d,s,p)=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||'')||!s)return;const k=key(s),o=m[k]=m[k]||{k,name:s,all:new Set()};o.all.add(d);if(!p)o.name=s};
+  for(const x of Object.values(c.past||{}))if(x)put(x.d,x.s,1);for(const x of Object.values(c.v||{}))if(x)String(x.s||'').split(', ').forEach(s=>put(x.d,s));
+  return Object.values(m).map(o=>{
+    const D=[...o.all].sort().reduce((a,d)=>{if(a.length&&gapOf(a.at(-1),d)<4)a[a.length-1]=d;else a.push(d);return a},[]),gaps=D.slice(1).map((d,i)=>gapOf(D[i],d)),own_=num(c.gap?.[o.k]);let use=gaps.slice(-6);
+    if(use.length>2){const md=[...use].sort((a,b)=>a-b)[Math.floor((use.length-1)/2)],k=use.filter(g=>g<=md*2);if(k.length)use=k}
+    const avg=use.length?Math.round(use.reduce((t,g,i)=>t+g*(i+1),0)/use.reduce((t,_,i)=>t+i+1,0)):0,gap=own_||avg,last=D.at(-1);
+    return{k:o.k,name:o.name,D,gaps,avg,own:own_,gap,last,next:gap?add(last,gap):'',sent:c.f?.[o.k]?.last===last?c.f[o.k]:null};
+  }).sort((a,b)=>(a.next||'9')<(b.next||'9')?-1:1);
+}
+const bookedAhead=c=>ahead[c.id];
+/* one reminder per client: the service due first, with any other due within 3 days of it */
+function follow(){
+  const T=today(),out={now:[],soon:[],sent:[]};
+  for(const c of clients){const P=patterns(c).filter(p=>p.next&&p.next>=add(T,-21));if(!P.length||bookedAhead(c))continue;
+    const s=P.find(p=>p.sent),o=P.filter(p=>!p.sent);if(s)out.sent.push({c,p:s,names:s.name});if(!o.length)continue;
+    const p=o[0],g=o.filter(x=>gapOf(p.next,x.next)<=3),r={c,p,g,names:g.map(x=>x.name).join(', ')},n=gapOf(T,p.next);if(n<=1)out.now.push(r);else if(n<=14)out.soon.push(r)}
+  const by=(a,b)=>a.p.next<b.p.next?-1:1;out.now.sort(by);out.soon.sort(by);return out;
+}
+const when=d=>{const n=gapOf(today(),d);return n===0?'Due today':n===1?'Due tomorrow':n>1?'In '+dys(n):dys(-n)+' late'};
+function followCards(){
+  if(S.q.trim())return'';const f=follow(),row=r=>`<button class="row" data-a="fol" data-v="${esc(r.c.id)}" data-s="${esc(r.p.k)}"><span class="grow">${esc(r.c.name)}<small>${esc(r.names)}, usually every ${dys(r.p.gap)}</small></span><span class="end"><b class="tag2">${when(r.p.next)}</b><small>${shortD(r.p.next)}</small></span></button>`;
+  return`<section class="card"><h2>Reminders to send<span>${f.now.length||''}</span></h2>${f.now.map(r=>row(r)).join('')||`<p>${f.soon.length?'Nobody is due today or tomorrow.':'When a client has come twice for the same service, the app learns the gap and tells you here one day before the next visit.'}</p>${f.soon.length?'':'<button type="button" class="alt" style="margin-top:16px" data-a="folDemo">See an example</button>'}`}</section>${f.soon.length?`<section class="card"><h2>Next 14 days</h2>${f.soon.slice(0,20).map(r=>row(r)).join('')}</section>`:''}${f.sent.length?`<section class="card"><h2>Reminded, not booked yet</h2>${f.sent.slice(0,20).map(r=>`<button class="row" data-a="fol" data-v="${esc(r.c.id)}" data-s="${esc(r.p.k)}"><span class="grow">${esc(r.c.name)}<small>${esc(r.names)}</small></span><span class="end"><small>Reminded ${shortD(r.p.sent.at)}</small></span></button>`).join('')}</section>`:''}`;
+}
+function folBadge(){const b=document.querySelector('nav [data-v=clients]'),n=follow().now.length;b.dataset.n=n||'';b.classList.toggle('has',!!n);b.setAttribute('aria-label','Clients'+(n?', '+n+' reminder'+(n>1?'s':'')+' to send':''))}
+const LANGS={hinglish:'Hinglish',hindi:'हिन्दी',english:'English'};
+function message(name,names_,days,soon,lang){
+  const s=names_.toLowerCase(),n=String(name).trim().split(/\s+/)[0],t=/massage|spa/.test(s)?'rest':/facial|clean|face/.test(s)?'skin':/colou?r|highlight/.test(s)?'colour':/beard|shave/.test(s)&&!/hair\s*cut|haircut/.test(s)?'beard':/hair\s*cut|haircut|trim/.test(s)?'cut':'any',d=Math.max(1,days),sign=cfg.name+(cfg.tel?'\n'+cfg.tel:'');
+  if(lang==='english'){
+    const why_={cut:`It has been about ${d} days since your last haircut, so your hair must have grown out a little by now. This is just the right time for a fresh trim. ✂️`,beard:`It has been about ${d} days since your last beard trim. A quick shape-up now will keep your look sharp.`,colour:`It has been about ${d} days since your last hair colour. A touch-up now will bring the shine and the shade back.`,skin:`It has been about ${d} days since your last ${names_.toLowerCase()}. Your skin will love a little care again, and that fresh glow will be back. ✨`,rest:`It has been about ${d} days since your last ${names_.toLowerCase()}. You have surely been busy, so you deserve an hour of rest. 🌿`,any:`It has been about ${d} days since your last visit for ${names_.toLowerCase()}, so it is a good time for the next one.`}[t];
+    return`Hello ${n}, hope you are doing well! 😊\n\n${why_}\n\nShall we keep a slot for you ${soon?'tomorrow':'today or tomorrow'}? Just reply with a time that suits you, and we will have everything ready.\n\nWith warm regards,\n${sign}`}
+  if(lang==='hindi'){
+    const why_={cut:`आपके पिछले हेयरकट को लगभग ${d} दिन हो गए हैं। अब तक बाल थोड़े बढ़ गए होंगे, तो एक फ्रेश ट्रिम के लिए यह बिल्कुल सही समय है। ✂️`,beard:`आपकी पिछली दाढ़ी सेटिंग को लगभग ${d} दिन हो गए हैं। एक छोटी सी ट्रिम से आपका लुक फिर से निखर जाएगा।`,colour:`आपके पिछले हेयर कलर को लगभग ${d} दिन हो गए हैं। एक टच-अप से बालों का रंग और चमक फिर से लौट आएगी।`,skin:`आपकी पिछली ${names_} सर्विस को लगभग ${d} दिन हो गए हैं। त्वचा को फिर से थोड़ी देखभाल मिलेगी, तो वही ताज़ा निखार लौट आएगा। ✨`,rest:`आपकी पिछली ${names_} सर्विस को लगभग ${d} दिन हो गए हैं। इतनी भागदौड़ के बाद थोड़ा आराम तो बनता है। 🌿`,any:`आपकी पिछली ${names_} सर्विस को लगभग ${d} दिन हो गए हैं, तो अगली विज़िट के लिए यह सही समय है।`}[t];
+    return`नमस्ते ${n} जी 🙏\n\nआशा है आप अच्छे होंगे। ${why_}\n\nक्या ${soon?'कल':'आज या कल'} आपके लिए एक समय रख दें? जो समय आपको ठीक लगे, बस यहीं बता दीजिए। हम सब तैयार रखेंगे।\n\nसादर,\n${sign}`}
+  const why_={cut:`Aapke pichhle haircut ko lagbhag ${d} din ho gaye hain. Ab tak baal thode badh gaye honge, to ek fresh trim ke liye yeh bilkul sahi samay hai. ✂️`,beard:`Aapki pichhli beard trim ko lagbhag ${d} din ho gaye hain. Ek chhoti si trim se aapka look phir se nikhar jayega.`,colour:`Aapke pichhle hair colour ko lagbhag ${d} din ho gaye hain. Ek touch-up se baalon ka rang aur chamak phir se laut aayegi.`,skin:`Aapki pichhli ${names_} service ko lagbhag ${d} din ho gaye hain. Skin ko phir se thodi care milegi, to wahi fresh glow laut aayega. ✨`,rest:`Aapki pichhli ${names_} service ko lagbhag ${d} din ho gaye hain. Itni bhaag-daud ke baad thoda aaram to banta hai. 🌿`,any:`Aapki pichhli ${names_} service ko lagbhag ${d} din ho gaye hain, to agli visit ke liye yeh sahi samay hai.`}[t];
+  return`Namaste ${n} ji 🙏\n\nUmeed hai aap achhe honge. ${why_}\n\nKya ${soon?'kal':'aaj ya kal'} aapke liye ek slot rakh dein? Jo samay aapko theek lage, bas yahin bata dijiye. Hum sab taiyaar rakhenge.\n\nDhanyavaad,\n${sign}`;
+}
+const DEMO={id:'',name:'Rohan Sharma',phone:'',past:{a:{d:'2027-01-02',s:'Haircut'},b:{d:'2027-01-20',s:'Haircut'},c:{d:'2027-02-02',s:'Haircut'}}};
+function folOf(f){const c=f.demo?DEMO:clients.find(c=>c.id===f.id);if(!c)return{};const P=patterns(c),p=P.find(p=>p.k===f.s);if(!p)return{c};const g=f.demo?[p]:P.filter(x=>x.k===p.k||x.next&&p.next&&!x.sent&&Math.abs(gapOf(p.next,x.next))<=3);return{c,p,g,now:f.demo?add(p.next,-1):today()}}
+const timeline=p=>`<div class="tl">${p.D.slice(-5).map((d,i,a)=>`${i?`<i>${dys(gapOf(a[i-1],d))}</i>`:''}<span>${shortD(d)}</span>`).join('')}${p.next?`<i>${dys(p.gap)}</i><span class="nx">${shortD(p.next)}</span>`:''}</div>`;
+function folSheet(f){
+  const{c,p,g,now}=folOf(f);if(!p)return'';const lang=f.lang||fcfg.lang,nm=g.map(x=>x.name).join(', ');
+  if(f.msg==null)f.msg=message(c.name,nm,gapOf(p.last,now),gapOf(now,p.next||now)>=1,lang);
+  return hd((f.demo?'Example: ':'')+c.name)+(f.demo?'<p>This is a made-up client, shown to explain how it works. Nothing here is saved.</p>':'')+`<div><div class="lb" style="padding-bottom:8px">${esc(p.name)} visits</div>${timeline(p)}<p>${p.next?`${p.own?'You set a gap of':'Usually comes every'} <b>${dys(p.gap)}</b>. Next visit expected on <b>${esc(shortD(p.next))}</b>, so you are reminded on <b>${esc(shortD(add(p.next,-1)))}</b>.`:'One visit so far. The gap is learned from the second visit. To start now, enter the days below.'}</p></div>
+  ${f.demo?'':`<div class="two" style="align-items:end"><label>Days between visits<input id="gapd" inputmode="numeric" autocomplete="off" placeholder="${p.avg?'Learned: '+p.avg:'Such as 20'}" value="${esc(f.gapd??(p.own||''))}"></label><button type="button" class="alt" data-a="folGap">Save days</button></div>`}
+  ${p.next?`<div class="lb">Message language<div class="chips">${Object.entries(LANGS).map(([k,t])=>`<button type="button" data-a="folLang" data-v="${k}" aria-pressed="${k===lang}">${t}</button>`).join('')}</div></div><label>Message, you can change it<textarea id="msg" rows="13">${esc(f.msg)}</textarea></label>`:''}${er()}
+  ${p.next?(f.demo?'':c.phone?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(c.phone,f.msg))}" data-a="folSend">Send on WhatsApp</a>`:'<button type="button" class="go" data-a="folPhone">Add mobile number to send</button>')+`<button type="button" class="alt" data-a="folCopy">Copy message</button>`:''}${f.demo?'':`<button type="button" class="alt" data-a="folBook">Book ${esc(c.name)}</button>${p.next&&!p.sent?'<button type="button" class="alt" data-a="folSkip">Skip this reminder</button>':''}`}`;
+}
+function clientPattern(c){
+  const P=patterns(c);return`<div><div class="tot" style="padding-bottom:8px"><span>Visit pattern</span></div>${P.map(p=>`<button type="button" class="row" data-a="fol" data-v="${esc(c.id)}" data-s="${esc(p.k)}"><span class="grow" style="font-weight:400">${esc(p.name)}<small>${p.gap?(p.own?'Set to every ':'Usually every ')+dys(p.gap):'One visit, gap not known yet'}</small></span><span class="end">${p.next?shortD(p.next):''}<small>${p.next?'Next visit':'Set days'}</small></span></button>`).join('')||'<p>No visits yet.</p>'}
+  ${services.length?`<details><summary>Add an earlier visit</summary><div class="two" style="padding-top:16px"><label>Service<select id="psvc">${services.map(s=>`<option ${S.sheet.psvc===s.name?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label><label>Date<input id="pdate" type="date" max="${today()}" value="${esc(S.sheet.pdate||'')}"></label></div><button type="button" class="alt" style="margin-top:16px" data-a="pastAdd">Add this visit</button><p class="mut">Only for learning the gap. It adds nothing to earnings.</p>${Object.entries(c.past||{}).filter(([,x])=>x).sort((a,b)=>a[1].d<b[1].d?1:-1).map(([id,x])=>`<div class="row"><span>${esc(x.s)}<small>${esc(dayName(x.d))}</small></span><button type="button" class="txt bad" data-a="pastDrop" data-v="${esc(id)}">Remove</button></div>`).join('')}</details>`:''}</div>`;
+}
+const folMark=(c,g,skip)=>db.doc('clients/'+c.id).update({f:Object.fromEntries(g.map(p=>[p.k,{last:p.last,at:today(),...(skip?{skip:true}:{})}]))});
+Object.assign(act,{
+  fol(e){show({k:'fol',id:e.dataset.v,s:e.dataset.s})},folDemo(){show({k:'fol',demo:1,id:'',s:'haircut'})},
+  folLang(e){const f=S.sheet;f.lang=e.dataset.v;f.msg=null;sheet();if(!f.demo&&db){fcfg.lang=f.lang;db.doc('config/follow').set({lang:f.lang}).catch(()=>{})}},
+  folGap(){const f=S.sheet,{c,p}=folOf(f),v=String(f.gapd??'').trim(),n=+v;if(v&&!(n>=2&&n<=365&&Number.isInteger(n)))return fail('Enter the days as a number from 2 to 365, or leave it empty.');run(async()=>{await db.doc('clients/'+c.id).update({gap:{[p.k]:v?n:null}});f.msg=null;f.err='';toast(v?'Reminder every '+dys(n):'Using the learned gap again');setTimeout(()=>{if(S.sheet===f)sheet()},150)})},
+  folSend(e){const f=S.sheet,{c,g}=folOf(f);e.href=wa(c.phone,f.msg);const old=c.f||{};setTimeout(async()=>{try{await folMark(c,g);show(null);toast('Marked as reminded',()=>db.doc('clients/'+c.id).update({f:Object.fromEntries(g.map(p=>[p.k,old[p.k]||null]))}))}catch(x){fail(why(x))}},400)},
+  async folCopy(){const t=$('msg');try{await navigator.clipboard.writeText(S.sheet.msg);toast('Message copied')}catch{t.focus();t.select();try{document.execCommand('copy');toast('Message copied')}catch{toast('Press and hold the message to copy it')}}},
+  folPhone(){act.client({dataset:{v:S.sheet.id}})},folBook(){const{c,g,p}=folOf(S.sheet),soon=add(p.next||today(),0);book({name:c.name,phone:c.phone||'',date:soon>today()?soon:today(),svc:services.filter(s=>g.some(x=>key(s.name)===x.k)).map(s=>s.id)})},
+  folSkip(){const{c,g}=folOf(S.sheet);run(async()=>{await folMark(c,g,1);show(null);toast('Reminder skipped until the next visit')})},
+  pastAdd(){const f=S.sheet,s=$('psvc').value,d=$('pdate').value;if(!d||d>today())return fail('Choose the date of the earlier visit.');run(async()=>{await db.doc('clients/'+f.id).update({past:{[uid()]:{d,s}}});f.pdate='';f.psvc=s;f.err='';toast('Earlier visit added');setTimeout(()=>{if(S.sheet===f)sheet()},150)})},
+  pastDrop(e){const f=S.sheet;run(async()=>{await db.doc('clients/'+f.id).update({past:{[e.dataset.v]:null}});setTimeout(()=>{if(S.sheet===f)sheet()},150)})}
+});
+function dueSoon(){folBadge();clearTimeout(dueT);dueT=setTimeout(saveDue,4000)}
+async function saveDue(){
+  if(!own||!db||!dueSeen)return;const T=today(),rows=[];
+  for(const c of clients)if(!bookedAhead(c)){const P=patterns(c).filter(p=>p.next&&!p.sent&&p.next>T);if(!P.length)continue;const p=P[0],g=P.filter(x=>gapOf(p.next,x.next)<=3);rows.push({n:c.name.slice(0,60),s:g.map(x=>x.name).join(', ').slice(0,120),due:p.next,gap:p.gap,last:p.last})}
+  rows.sort((a,b)=>a.due<b.due?-1:1);const sig=JSON.stringify(rows.slice(0,500));if(sig===dueSig)return;
+  try{await db.doc('config/due').set({at:new Date().toISOString(),rows:rows.slice(0,500)});dueSig=sig}catch{}
+}
+function watchFollow(){
+  db.doc('config/follow').onSnapshot(s=>{if(s.exists&&LANGS[s.data().lang])fcfg.lang=s.data().lang},bad);
+  db.collection('days').where('date','>=',today()).onSnapshot(s=>{const t=today(),n=nowM(),o={};s.docs.forEach(x=>{const d=x.data();for(const b of Object.values(d.b||{}))if(b&&b.status==='booked'&&b.clientId&&(d.date>t||b.start+num(b.mins)>=n))o[b.clientId]=1});ahead=o;if(!s.metadata.fromCache)dueSeen=true;if(S.tab==='clients')draw();dueSoon()},bad);
+}
+/* data */
+function go(d){S.day=d;watch();draw()}
+let timer;const ok=s=>{if(!s.metadata.fromCache){clearTimeout(timer);stale=false}},bad=()=>{clearTimeout(timer);stale=true;draw()};
+function arm(){clearTimeout(timer);timer=setTimeout(()=>{stale=true;draw()},10000)}
+function watch(){
+  const m=S.day.slice(0,7);if(!db||m===month)return;delete hist[m];month=m;unsub?.();arm();
+  unsub=db.collection('days').where('date','>=',m+'-01').where('date','<=',m+'-31').onSnapshot(s=>{ok(s);for(const k in days)if(k.startsWith(m))delete days[k];s.docs.forEach(d=>days[d.id]=d.data());loaded=true;draw();if(!s.metadata.fromCache){touch('Bookings');touch('Staff services');touch('Billing');later();rcSoon();setTimeout(autoReports,9000)}if(S.sheet&&(S.sheet.k==='open'||S.sheet.k==='rcpt'))sheet()},bad);
+}
+async function start(d){
+  if(d?.S)S={...S,...d.S,st:{...S.st,...d.S.st}};
+  draw();
+  db=await window.claude?.use?.('db')??null;
+  if(!db){main.innerHTML='<div class="pad"><h2>Sign in to open the book</h2><p>Bookings are saved to your Claude account. Open this app from Claude while signed in, then try again.</p></div>';return}
+  const rows=s=>s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>num(a.order)-num(b.order));
+  try{const u=await window.claude.use('user');const i=u&&await u.id();if(i&&/^[\w.:@+~-]+$/.test(i))uidMe=i;if(u&&!(await u.canEdit()))own=false;/* an invited Editor (the salon's own Claude account) cannot use the owner's Drive and Sheet from here; the owner's app and the 10 PM task do that part */else if(u&&u.isOwner&&(await u.isOwner())===false)helper=true}catch{}
+  if(!own)return startPortal();
+  arm();
+  db.doc('config/main').onSnapshot(s=>{if(s.exists)cfg={...cfg,...s.data()};draw()},bad);
+  db.collection('staff').onSnapshot(s=>{crew=rows(s);staff=crew.filter(x=>x.status!=='Left');draw();later();if(!s.metadata.fromCache)touch('Staff')},bad);
+  db.collection('services').onSnapshot(s=>{services=rows(s);draw();if(!s.metadata.fromCache)touch('Services')},bad);
+  db.collection('clients').onSnapshot(s=>{clients=rows(s);dueSoon();if(S.tab==='clients')draw();else if(S.tab==='staff')draw();if(!s.metadata.fromCache)touch('Clients')},bad);
+  watchMedia();watchFollow();watch();if(S.sheet)sheet();
+}
+setInterval(()=>{if(S.tab==='day'&&loaded&&!dlg.open)vDay()},60000);
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S:{...S,sheet:/^(clip|reel|clear|drive|rcpt)$/.test(S.sheet?.k)?null:S.sheet}}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
