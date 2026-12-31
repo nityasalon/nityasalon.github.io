@@ -68,7 +68,7 @@
     const go = () => { if (!document.hidden) sync().catch(() => { }) }; go(); setInterval(go, 20000); document.addEventListener('visibilitychange', go); addEventListener('online', go);
   }
   /* ---- PIN screen ---- */
-  function gate(html) { let g = document.getElementById('gate'); if (!g) { g = document.createElement('div'); g.id = 'gate'; document.body.append(g) } g.innerHTML = `<form novalidate><img alt="" src="icon-192.png"><h1>Nitya’s Salon</h1>${html}<p class="err" role="alert" id="gerr"></p></form>`; return g.querySelector('form') }
+  function gate(html) { let g = document.getElementById('gate'); if (!g) { g = document.createElement('div'); g.id = 'gate'; document.body.append(g) } g.innerHTML = `<form novalidate><img alt="" src="icon-192.png"><h1>Nitya’s Salon</h1>${html}<p class="err" role="alert" id="gerr"></p></form>${document.querySelector(".made")?.outerHTML || ""}`; return g.querySelector('form') }
   const box = (id, t) => `<label>${t}<input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="off" pattern="[0-9]*"></label>`, $ = i => document.getElementById(i);
   async function start() {
     if (!api) return gate('<p>This app is not connected yet. Put the web app address in config.js.</p>'); if (token) return enter();
