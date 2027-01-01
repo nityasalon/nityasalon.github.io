@@ -3,7 +3,7 @@
 <title>Nitya’s Salon</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0b0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nitya’s Salon"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script src="config.js"></script><script src="app.js"></script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&family=Great+Vibes&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
 <style>
 /* Type: 32 screen title, 22 section, 17 body, 14 detail. Space: multiples of 8. */
 :root{color-scheme:dark;--t1:32px;--t2:22px;--t3:17px;--t4:14px;
@@ -834,24 +834,24 @@ const visitNo=b=>{const c=cOf(b.clientId,b.phone,b.name);return c?new Set([...Ob
 /* The receipt is drawn as a picture, so it looks the same on every phone and in WhatsApp. */
 async function receipt(b){
   const mk=rk(b),vn=visitNo(b);if(RC[mk])return RC[mk];
-  try{const t='₹0123456789 '+cfg.name+b.name+b.items.map(i=>i.name).join('');await Promise.all(["600 60px 'Bodoni Moda'","500 60px 'Bodoni Moda'",'400 30px Jost','500 30px Jost',"400 90px 'Great Vibes'"].map(f=>document.fonts.load(f,t)))}catch{}
+  try{const t='₹0123456789 '+cfg.name+b.name+b.items.map(i=>i.name).join('');await Promise.all(['500 30px Poppins','600 30px Poppins','700 60px Poppins'].map(f=>document.fonts.load(f,t)))}catch{}
   const logo=new Image();logo.src=$('logo').src;try{await logo.decode()}catch{}
   const W=1080,P=88,draw=(x,H)=>{
-    const F=(s,w=400,c='#1c1712')=>{x.font=w>=700?`600 ${s*1.1}px 'Bodoni Moda',Georgia,serif`:`${w} ${s*1.1}px Jost,system-ui,sans-serif`;x.fillStyle=c},T=(t,X,y,al='left')=>{x.textAlign=al;x.fillText(t,X,y)},wrap=(t,w)=>{const o=[''];for(const k of String(t).split(/\s+/)){const n=(o[o.length-1]+' '+k).trim();if(x.measureText(n).width<=w||!o[o.length-1])o[o.length-1]=n;else o.push(k)}return o.map(l=>{while(x.measureText(l).width>w&&l.length>2)l=l.slice(0,-2)+'…';return l})};
+    const F=(s,w=400,c='#1c1712')=>{x.font=`${w>=700?700:w+100} ${s}px Poppins,system-ui,sans-serif`;x.fillStyle=c},T=(t,X,y,al='left')=>{x.textAlign=al;x.fillText(t,X,y)},wrap=(t,w)=>{const o=[''];for(const k of String(t).split(/\s+/)){const n=(o[o.length-1]+' '+k).trim();if(x.measureText(n).width<=w||!o[o.length-1])o[o.length-1]=n;else o.push(k)}return o.map(l=>{while(x.measureText(l).width>w&&l.length>2)l=l.slice(0,-2)+'…';return l})};
     const rule=(y,d)=>{x.strokeStyle='#c9b48c';x.lineWidth=2;x.setLineDash(d?[10,10]:[]);x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();x.setLineDash([])};
     let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#c9a870');g.addColorStop(.22,'#f3e4c4');g.addColorStop(.42,'#d9bd8a');g.addColorStop(.7,'#ecd9b3');g.addColorStop(1,'#bf9c62');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.shadowColor='rgba(70,48,14,.35)';x.shadowBlur=36;x.shadowOffsetY=10;x.fillStyle='#fffcf6';x.beginPath();x.moveTo(40,452);x.lineTo(W-40,452);x.lineTo(W-40,H-64);for(let i=0;i<25;i++)x.lineTo(W-40-(i+.5)*40,H-(i%1?64:40)),x.lineTo(W-40-(i+1)*40,H-64);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(W/2,132,104,0,7);x.fill();x.restore();
     x.save();x.beginPath();x.arc(W/2,132,96,0,7);x.clip();x.imageSmoothingQuality='high';try{x.drawImage(logo,W/2-96,36,192,192)}catch{}x.restore();x.strokeStyle='#a87c31';x.lineWidth=2;x.beginPath();x.arc(W/2,132,103,0,7);x.stroke();
-    let s=60;F(s,800,'#17110a');while(x.measureText(cfg.name).width>W-120&&s>28)F(s-=2,800,'#17110a');T(cfg.name,W/2,306,'center');F(29,500,'#3d2f18');T([cfg.tel,IG].filter(Boolean).join('    '),W/2,356,'center');const hr=m=>tm(m).replace(':00','');T(`${hr(cfg.open)} to ${hr(cfg.close)} (Appointment only)`,W/2,404,'center');
+    let s=56;F(s,800,'#17110a');while(x.measureText(cfg.name).width>W-120&&s>28)F(s-=2,800,'#17110a');T(cfg.name,W/2,304,'center');F(34,500,'#2b2010');T([cfg.tel,IG].filter(Boolean).join('    '),W/2,358,'center');const hr=m=>tm(m).replace(':00','');T(`${hr(cfg.open)} to ${hr(cfg.close)} (Appointment only)`,W/2,408,'center');
     /* one ticked circle for each visit, on the right of the client's name; past 40 the last circle says how many more */
     const ticks=(n,a,z)=>{if(!n)return;const c=n<=10?5:n<=21?7:10,m=Math.min(n,c*4),R=Math.ceil(m/c),gap=n<=10?16:10,d=Math.min(60,(420-gap*(c-1))/c,(z-a-44-gap*(R-1))/R),top=(a+z-R*d-(R-1)*gap)/2;
       for(let k=0;k<m;k++){const row=Math.floor(k/c),X=W-P-(Math.min(c,m)-k%c)*(d+gap)+gap+d/2,Y=top+row*(d+gap)+d/2,g=x.createLinearGradient(X-d/2,Y-d/2,X+d/2,Y+d/2);g.addColorStop(0,'#ecd6a8');g.addColorStop(1,'#b88f4e');x.fillStyle=g;x.beginPath();x.arc(X,Y,d/2,0,7);x.fill();
         if(k===m-1&&n>m){F(d*.38,500,'#17110a');T('+'+(n-m+1),X,Y+d*.15,'center');continue}
         x.strokeStyle='#17110a';x.lineWidth=d*.09;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(X-d*.2,Y+d*.02);x.lineTo(X-d*.05,Y+d*.17);x.lineTo(X+d*.22,Y-d*.15);x.stroke();x.lineCap='butt';x.lineJoin='miter'}};
-    let y=532;F(48,800);T('Receipt',P,y);F(28);T('Bill '+(b.no||''),W-P,y-4,'right');y+=48;F(28,400,'#6d6253');T(dayName(b.date)+', '+tm(b.done??b.start+b.mins),P,y);y+=40;rule(y);y+=64;
-    const y0=y-64;F(28,400,'#6d6253');T('Client',P,y);y+=52;F(38,700);for(const l of wrap(b.name,W-2*P-(vn?470:0))){T(l,P,y);y+=46}if(b.phone){F(28,400,'#6d6253');T(b.phone,P,y);y+=36}y+=12;ticks(vn,y0,y);rule(y);y+=64;
-    F(28,500,'#6d6253');T('Service',P,y);T('Amount',W-P,y,'right');y+=56;for(const i of b.items){F(34);const l=wrap(i.name,W-2*P-240);l.forEach((t,n)=>{T(t,P,y+n*42)});F(34,700);T(rs(i.price),W-P,y,'right');y+=l.length*42+18}
-    y+=4;rule(y,1);y+=56;if(num(b.discount)){F(32);T('Subtotal',P,y);T(rs(sub(b)),W-P,y,'right');y+=48;T('Discount',P,y);T('- '+rs(b.discount),W-P,y,'right');y+=56}
-    F(46,800);T('Total paid',P,y+8);T(rs(b.total),W-P,y+8,'right');y+=56;F(28,400,'#6d6253');T('Paid by '+b.method,P,y+4);y+=52;rule(y);y+=72;x.font="400 68px 'Great Vibes',cursive";x.fillStyle='#8d6c35';T('Thank you, visit again',W/2,y+8,'center');F(24,400,'#6d6253');T('* On every 10th visit, you will get a head massage for free',W/2,y+68,'center');return y+180;
+    const G='#40362a';let y=540;F(52,800);T('Receipt',P,y);F(34,500);T('Bill '+(b.no||''),W-P,y-4,'right');y+=54;F(34,400,G);T(dayName(b.date)+', '+tm(b.done??b.start+b.mins),P,y);y+=44;rule(y);y+=68;
+    const y0=y-68;F(34,400,G);T('Client',P,y);y+=58;F(46,700);for(const l of wrap(b.name,W-2*P-(vn?470:0))){T(l,P,y);y+=56}if(b.phone){F(34,400,G);T(b.phone,P,y);y+=44}y+=8;ticks(vn,y0,y);rule(y);y+=68;
+    F(34,400,G);T('Service',P,y);T('Amount',W-P,y,'right');y+=66;for(const i of b.items){F(40);const l=wrap(i.name,W-2*P-260);l.forEach((t,n)=>{T(t,P,y+n*50)});F(40,700);T(rs(i.price),W-P,y,'right');y+=l.length*50+20}
+    y+=2;rule(y,1);y+=62;if(num(b.discount)){F(38);T('Subtotal',P,y);T(rs(sub(b)),W-P,y,'right');y+=56;T('Discount',P,y);T('- '+rs(b.discount),W-P,y,'right');y+=66}
+    F(54,800);T('Total paid',P,y+8);T(rs(b.total),W-P,y+8,'right');y+=66;F(34,400,G);T('Paid by '+b.method,P,y+4);y+=56;rule(y);y+=76;F(44,500,'#6b4a14');T('Thank you, visit again',W/2,y,'center');F(32,400,G);T('* On every 10th visit, you will get',W/2,y+62,'center');T('a head massage for free',W/2,y+106,'center');return y+210;
   };
   let c=document.createElement('canvas');c.width=W;c.height=4000;const H=Math.ceil(draw(c.getContext('2d'),4000));c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'),H);
   const url=c.toDataURL('image/jpeg',.92),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));return RC[mk]={url,blob};
