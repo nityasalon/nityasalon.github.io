@@ -119,6 +119,7 @@ select option{background:var(--bg)}
 .err{color:var(--red);font-weight:600}.err:empty{display:none}
 .tot{display:flex;justify-content:space-between;font-size:var(--t2);line-height:24px;font-weight:600}
 .upt{display:flex;align-items:center;gap:16px;margin-bottom:16px}.upt p{margin:0;padding:4px 0 0}.ring{position:relative;flex:none;width:96px;height:96px}.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}.ring circle{fill:none;stroke-width:9}.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.ring b{font-size:var(--t4);line-height:18px;font-weight:600}.ring small{font-size:12px;line-height:14px;color:var(--mut)}.go:disabled{opacity:.55}
+.att{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 0}.att i{font-style:normal;font-size:12px;line-height:16px;color:var(--mut);text-align:center}.att span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;border-radius:8px;background:#ffffff0a;color:var(--mut)}.att span.no{background:none}.att b{font-size:var(--t4);line-height:18px;font-weight:500}.att small{font-size:12px;line-height:16px;min-height:16px;font-weight:600}.att .yes{background:#1f8f4d40;color:var(--ink)}.att .yes small{color:#7fe0a3}.att .miss small{color:var(--red)}.att .tdy{outline:1px solid #c8ab7c}
 #toast{background:#211d1af5;position:fixed;left:16px;right:88px;bottom:136px;max-width:560px;margin:auto;border:1px solid var(--edge);border-radius:24px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;min-height:48px;z-index:9;font-weight:600;box-shadow:0 8px 32px var(--drop)}
 #toast button{color:var(--link);padding:0 8px}
 </style>
@@ -498,6 +499,27 @@ function vTime(){
   const b=$('upb');b.disabled=!o;b.textContent=o?'Add photos or videos':'Uploads open at 10 AM';
 }
 const reelName=r=>dayName(r.id.slice(0,10))+(r.id.length>10?', video '+r.id.slice(11):'');
+/* App attendance: every start of the app, and every return after 5 minutes away, is saved as opens/<month>: t.<day>.<id> = minute of the day (India time). The first one marks the day. */
+let opens={},openM='',openReady=false,openWait=false,awayAt=0;
+const inDay=()=>new Date(Date.now()+198e5).toISOString().slice(0,10);
+async function markOpen(){
+  openWait=true;if(!openReady)return;openWait=false;
+  const d=inDay(),k=d.slice(0,7),v={[d.slice(8)]:{[Math.random().toString(36).slice(2,8)]:inM()}},x=db.doc('opens/'+k);
+  try{await(opens[k]?x.update({t:v}):x.set({month:k,t:v}))}catch{openWait=true}
+}
+function watchOpens(){
+  db.collection('opens').onSnapshot(s=>{opens=Object.fromEntries(s.docs.map(x=>[x.id,x.data().t||{}]));if(!s.metadata.fromCache&&!openReady){openReady=true;markOpen()}vOpens()},bad);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)awayAt=Date.now();else if(openWait||(awayAt&&Date.now()-awayAt>3e5))markOpen()});
+}
+function vOpens(){
+  const e=$('opn');if(!e)return;const d=inDay(),ks=Object.keys(opens).sort(),k=ks.includes(openM)?openM:d.slice(0,7),at=x=>Object.values(opens[x.slice(0,7)]?.[x.slice(8)]||{}).filter(Number.isFinite).sort((a,b)=>a-b),t=at(d);
+  const first=ks.length?ks[0]+'-'+Object.keys(opens[ks[0]]).sort()[0]:d,[y,mo]=k.split('-').map(Number),n=new Date(Date.UTC(y,mo,0)).getUTCDate(),gap=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7;
+  let yes=0,all=0;const cells=[...Array(n)].map((_,i)=>{const x=k+'-'+p2(i+1),c=at(x).length,on=x>=first&&x<=d;if(on){all++;if(c)yes++}const miss=on&&!c&&x<d;return`<span class="${c?'yes':miss?'miss':''}${x===d?' tdy':''}" role="img" aria-label="${esc(dayName(x))}${c?', opened '+c+(c>1?' times':' time'):miss?', not opened':''}"><b>${i+1}</b><small>${c?'✓ '+c:miss?'✕':''}</small></span>`}).join('');
+  const j=ks.indexOf(k);
+  e.innerHTML=`<h2>App attendance</h2><div class="row"><span>Today${t.length?'<small>First opened at '+tm(t[0])+(t.length>1?', last at '+tm(t[t.length-1]):'')+'</small>':'<small>Not opened yet</small>'}</span><span>${t.length?`Opened ${t.length} time${t.length>1?'s':''}`:''}</span></div>
+  <div class="row"><span>${esc(dt(k+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'}))}<small>Opened on ${yes} of ${all} day${all===1?'':'s'}</small></span>${ks.length>1?`<span>${j>0?`<button class="txt" data-a="opMonth" data-v="${ks[j-1]}">Earlier</button>`:''}${j>=0&&j<ks.length-1?`<button class="txt" data-a="opMonth" data-v="${ks[j+1]}">Later</button>`:''}</span>`:''}</div>
+  <div class="att"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i><i>Sun</i>${'<span class="no"></span>'.repeat(gap)}${cells}</div><p class="mut">✓ with a number: how many times the app was opened that day. ✕: not opened.</p>`;
+}
 function vVideos(){
   const m=myDrive(),by={};clips.forEach(c=>(by[c.date]=by[c.date]||[]).push(c));const ds=Object.keys(by).sort().reverse().slice(0,21);
   const next=inM()<1380?'Tonight at 11 PM':'Tomorrow at 11 PM',wait=clips.filter(c=>!c.edited).length;
@@ -506,8 +528,8 @@ function vVideos(){
   <div class="row"><span>Next edit<small>${wait?wait+(wait>1?' new files':' new file')+' waiting':'Nothing waiting yet'}</small></span><span>${next}</span></div>${lastRun?.note?`<div class="row"><span>Last edit<small>${esc(lastRun.note)}</small></span></div>`:''}</section>
   <section class="card"><h2>Google Drive</h2>${m?`<div class="row"><span>${esc(m.owner||'Connected')}<small>${ROOT}, Photos and Videos, one folder per date</small></span>${okUrl(m.url)?`<a class="txt" target="_blank" rel="noopener" href="${esc(okUrl(m.mediaUrl)||m.url)}">Open</a>`:''}</div>${missing().length?`<div class="row"><span style="font-weight:400">${missing().length} file${missing().length>1?'s':''} not in Drive yet<small>${esc(copyNote||'Copied a few minutes after you upload')}</small></span><button class="txt" data-a="copyNow">Copy now</button></div>`:''}`:helper?'<p>New files go to the salon’s Google Drive with the 11 PM edit.</p>':'<p>Not connected. Files stay in this app only.</p>'}</section>
   ${ds.map(d=>{const f=m?.days?.[d];return`<section class="card"><h2>${esc(dayName(d))}${okUrl(f?.url)?`<a class="txt" target="_blank" rel="noopener" href="${esc(f.url)}">Drive folder</a>`:''}</h2>${(n=>n?`<div class="row"><span>${n} file${n>1?'s':''} edited<small>Saved in Google Drive, cleared from the app</small></span></div>`:'')(by[d].filter(c=>!okId(c.asset)).length)}<div class="grid">${by[d].filter(c=>okId(c.asset)).sort((a,b)=>a.at<b.at?-1:1).map(c=>`<button data-a="clip" data-v="${esc(c.id)}" aria-label="${esc(c.name)}">${thumb(c)}<small>${okUrl(c.driveUrl)?'In Drive':m?'Going to Drive':'In app'}</small></button>`).join('')}</div></section>`}).join('')}
-  ${usage?`<section class="card"><h2>App storage</h2><div class="meter"><i style="width:${Math.min(100,usage.bytes/usage.maxBytes*100)}%"></i></div><p class="mut">${MB(usage.bytes)} of ${MB(usage.maxBytes)} used</p><p class="mut">New photos and videos wait here for the 11 PM edit. After the finished video and the originals are saved in Google Drive, the originals are cleared from here automatically. Finished videos stay here for 7 days, then play from Drive. Nothing here uses your phone’s storage.</p></section>`:''}</div>`;
-  vTime();vQueue();
+  ${usage?`<section class="card"><h2>App storage</h2><div class="meter"><i style="width:${Math.min(100,usage.bytes/usage.maxBytes*100)}%"></i></div><p class="mut">${MB(usage.bytes)} of ${MB(usage.maxBytes)} used</p><p class="mut">New photos and videos wait here for the 11 PM edit. After the finished video and the originals are saved in Google Drive, the originals are cleared from here automatically. Finished videos stay here for 7 days, then play from Drive. Nothing here uses your phone’s storage.</p></section>`:''}<section class="card" id="opn"></section></div>`;
+  vTime();vQueue();vOpens();
 }
 function mediaSheet(f){
   if(f.k==='drive'){const m=myDrive();return hd(m?'Google Drive':'Which Google Drive should save your data?')+(m?`<p>Files are going to <b>${esc(m.owner||'your connected Drive')}</b>.</p>`:`<p>Everything goes to the Google Drive connected to your Claude account, in a folder called ${ROOT}: a sheet with your bookings, clients and earnings, and a folder of photos and videos for each date.</p>`)+er()+`<button type="button" class="go" data-a="connect">${m?'Check the connected Drive again':'Connect Google Drive'}</button><p>To use a different Google account, open Google Drive under Connectors in Claude and choose Add another account. Then tap the button above and pick that account.</p>`+(m?'':'<button type="button" class="alt" data-a="close">Not now</button>')}
@@ -516,6 +538,7 @@ function mediaSheet(f){
 }
 async function dropClip(c){const as=await window.claude.use('assets');if(!as)throw{code:'invalid_argument'};if(okId(c.asset))await as.delete(c.asset);await db.doc('clips/'+c.id).delete()}
 const mediaAct={
+  opMonth(e){openM=e.dataset.v;vOpens()},
   pick(){if(!upOpen()){vTime();return toast('Uploads open at 10 AM and close at 10:30 PM.')}pickedAt=Date.now();$('files').click()},drive(){show({k:'drive'})},copyNow(){copyNote='Starting. .';draw();copyNow(true)},clip(e){show({k:'clip',id:e.dataset.v})},reel(e){show({k:'reel',id:e.dataset.v})},sure(){S.sheet.sure=true;sheet()},
   connect(e){run(async()=>{e.textContent='Connecting. ';try{await connect();show(null);toast('Google Drive connected');}catch(x){sheet();fail(x?.say?x.say:x?.code==='folder'||x?.code!=='quota_exceeded'?driveSay(x):why(x))}})},
   again2(e){const q=Q.find(q=>q.id===e.dataset.v);if(q)q.err='';vQueue();runQ()},drop(e){Q=Q.filter(q=>q.id!==e.dataset.v);vQueue()},
@@ -527,7 +550,7 @@ function watchMedia(){
   db.collection('reels').onSnapshot(s=>{reels=rows(s).filter(r=>/^\d{4}-\d\d-\d\d(-\d)?$/.test(r.id)).sort((a,b)=>a.id<b.id?1:-1);if(!s.metadata.fromCache)setTimeout(sweep,1500);re()},bad);
   db.doc('config/lastrun').onSnapshot(s=>{lastRun=s.exists?s.data():null;re()},bad);
   db.collection('drives').onSnapshot(s=>{drives=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));re();if(!s.metadata.fromCache&&dirty.size)touch([...dirty][0]);if(!s.metadata.fromCache&&!mediaReady){mediaReady=true;if(!myDrive()&&!helper&&!S.sheet)show({k:'drive'})}},bad);
-  meter();
+  meter();watchOpens();
 }
 $('files').addEventListener('change',e=>{if(upOpen()||(inM()>=UP1&&inM()<UP1+10&&Date.now()-pickedAt<12e5))pick(e.target.files);else toast('Uploads closed at 10:30 PM. Add these after 10 AM.');e.target.value=''});
 setInterval(vTime,15000);document.addEventListener('visibilitychange',vTime);
